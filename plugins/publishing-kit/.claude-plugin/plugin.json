@@ -1,0 +1,7 @@
+{
+  "name": "publishing-kit",
+  "version": "0.1.0",
+  "description": "Write in Obsidian, publish to Substack, share to X and LinkedIn. Reads each author's settings from author.yaml in their own content repo.",
+  "author": { "name": "Cliff Colvin", "url": "https://github.com/cliffcolvin" },
+  "keywords": ["substack", "publishing", "linkedin", "x", "obsidian", "writing"]
+}

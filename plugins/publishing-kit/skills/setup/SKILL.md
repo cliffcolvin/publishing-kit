@@ -1,0 +1,56 @@
+---
+name: setup
+description: Set up the publishing kit for a new author, or repair an existing setup. Creates their private content repo from the plugin's starter, fills in author.yaml with them, configures Obsidian and Templater, gets them signed in to Substack, LinkedIn and ChatGPT in the built-in browser, connects X, builds their ChatGPT image project, and schedules the hourly check. Use when someone says "set up publishing", "set up the publishing kit", or when another publishing-kit skill finds author.yaml missing or still saying CHANGE ME.
+---
+
+# Set up the publishing kit
+
+Walk the author through this conversationally, one step at a time. Check each step before moving on, and skip steps that are already done. The plugin's starter files are in `<this skill's base directory>/../../starter`, and its scripts in `../../scripts`.
+
+## 1. Check the basics
+
+- `git --version`, `node --version` (20 or newer), `gh auth status` (signed in to their GitHub account). If `gh` isn't signed in, have them run `gh auth login` and `gh auth setup-git` themselves in a terminal (it opens a browser; never type their credentials).
+- Obsidian installed (https://obsidian.md). If not, they install it.
+- In `<scripts>`, run `npm install` once.
+
+## 2. Create their content repo
+
+Ask where they want it (default `~/writing`) and what to call the GitHub repo (default `writing`, private).
+
+1. Copy the starter folder there, including hidden files (`cp -R <starter>/. <dest>/`).
+2. `git init -b main`, set their name and the email their GitHub account verifies, commit "Start my writing repo".
+3. `gh repo create <their-login>/<name> --private --source . --push`. Confirm with them before creating it.
+
+If they already have a repo (like an existing blog or site), add `author.yaml` at its root and set `content_dir` to the folder that holds `articles/`, `assets/` and `templates/` instead of creating a new one.
+
+## 3. Fill in author.yaml together
+
+Ask for each value and write it in: byline name and uppercase share-card byline; Substack publication name and URL (custom domain if they have one); their topics (2 to 5 pillar names, each a short phrase, plus a one-line summary each); X handle; LinkedIn profile URL; brand colors and fonts (offer the starter's defaults, or read them from a brand kit they point you to); voice rules (ask how they like to write and what they never want to see); whether new essays should email subscribers. Leave no CHANGE ME behind.
+
+Then put their pillar names into `templates/new-article.md`, replacing the `PILLARS` array, and commit.
+
+## 4. Obsidian and Templater
+
+Have them open the content folder (`content_dir`) in Obsidian as a vault ("Open folder as vault"), then: Settings → Community plugins → turn off Restricted mode → Browse → Templater → Install → Enable. Templater's settings are already in the repo. Ask them to create a test note in `articles/drafts` and confirm the title, subtitle and topic prompts appear and the file is renamed to the slug. Delete the test note.
+
+## 5. Accounts in Claude
+
+- **X:** in Claude, add the X connector from the connector directory (Settings → Connectors) and sign in. Check by reading their own profile with it.
+- **Substack, LinkedIn, ChatGPT:** open each in the built-in browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://chatgpt.com/`. Confirm each loads signed in.
+
+## 6. Their ChatGPT image project
+
+In ChatGPT (built-in browser): create a project named for their publication (or use one they have). If they have a brand kit in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, write image rules from author.yaml: their publication and topics; editorial illustrations and concept diagrams only; their palette with hex codes; one idea per image, generous whitespace, flat shapes, no gradients, glows or AI clichés; no text or numbers in the image; never invented data; 1536 x 1024 default; the image should stop someone mid-scroll while looking like the work of a thoughtful expert, not a marketing team. Save, then put the project name and URL in author.yaml.
+
+## 7. Schedule the hourly check
+
+Create a local scheduled task in Claude Desktop that runs every hour in their content repo with the prompt: "Use the publishing-kit check-ready skill for the content repo in this folder." Use the scheduled-tasks tool if it's available in the session; otherwise walk them through Claude Desktop's schedule settings. Explain that it runs only while Claude Desktop is open and the computer is awake, and that it prepares and asks; it never publishes on its own.
+
+## 8. Optional extras
+
+- The `write-plain-english` skill, if they have access to it, improves the pre-flight and social drafts.
+- Turn on auto-update for the publishing-kit marketplace in `/plugin` → Marketplaces, so skill fixes arrive on their own.
+
+## 9. Finish
+
+Summarize what's set up and what's left, and suggest a first run: write a short test essay, mark it `status: ready`, and say "publish".

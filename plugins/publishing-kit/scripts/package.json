@@ -1,0 +1,11 @@
+{
+  "name": "publishing-kit-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Helpers the publishing-kit skills run: Markdown to Substack HTML, and share-image composition.",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "marked": "^15.0.0",
+    "yaml": "^2.6.0"
+  }
+}

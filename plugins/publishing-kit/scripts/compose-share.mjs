@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// Compose on-brand images for an essay from its art and author.yaml. Titles are always set here,
+// never by an image model. Usage:
+//   node compose-share.mjs --author author.yaml --art art.png --title "..." [--subtitle "..."]
+//        --out-dir assets --slug my-essay [--portrait]
+// Writes <slug>-share.png (1200x627) and <slug>-cover.png (1536x1024, art only), plus
+// <slug>-portrait.png (1080x1350) with --portrait.
+import fs from 'node:fs'
+import path from 'node:path'
+import { Resvg } from '@resvg/resvg-js'
+import YAML from 'yaml'
+
+const args = process.argv.slice(2)
+const opt = k => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined }
+const flag = k => args.includes(`--${k}`)
+const authorPath = opt('author'), artPath = opt('art'), title = opt('title'), outDir = opt('out-dir'), slug = opt('slug')
+if (!authorPath || !artPath || !title || !outDir || !slug) {
+  console.error('usage: compose-share.mjs --author author.yaml --art art.png --title "..." [--subtitle "..."] --out-dir assets --slug s [--portrait]')
+  process.exit(2)
+}
+const subtitle = opt('subtitle') || ''
+const cfg = YAML.parse(fs.readFileSync(authorPath, 'utf8'))
+const b = cfg.brand || {}
+// The renderer (resvg) stops at the first generic family and does not accept quoted names, so a
+// missing font silently becomes monospace. Build an unquoted list of real families, add fallbacks
+// found on macOS, Windows and Linux, and put the generic family last.
+function fontList(preferred, fallbacks, generic) {
+  const generics = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui'])
+  const names = [...String(preferred).split(','), ...fallbacks]
+    .map(n => n.trim().replace(/^['"]|['"]$/g, ''))
+    .filter(n => n && !generics.has(n.toLowerCase()))
+  return [...new Set(names), generic].join(', ')
+}
+const C = {
+  bg: b.background || '#FAF7F1', ink: b.ink || '#111C2F', accent: b.accent || '#008B7C',
+  secondary: b.secondary || '#536375', rule: b.rule || '#D7DDD9',
+  heading: fontList(b.heading_font || 'Lora, Georgia', ['Georgia', 'Noto Serif', 'Liberation Serif', 'Times New Roman'], 'serif'),
+  ui: fontList(b.ui_font || 'Inter', ['Helvetica Neue', 'Helvetica', 'Arial', 'Noto Sans', 'Liberation Sans'], 'sans-serif'),
+}
+const kicker = (cfg.publication?.name || '').toUpperCase()
+const byline = cfg.author?.share_card_byline || (cfg.author?.name || '').toUpperCase()
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const ext = path.extname(artPath).toLowerCase()
+const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png'
+const art = `data:${mime};base64,${fs.readFileSync(artPath).toString('base64')}`
+
+// Greedy wrap by an average character width; good enough for serif titles at a fixed size.
+function wrap(text, size, maxWidth, maxLines) {
+  const words = text.split(/\s+/), lines = []
+  let line = ''
+  for (const w of words) {
+    const next = line ? `${line} ${w}` : w
+    if (next.length * size * 0.52 > maxWidth && line) { lines.push(line); line = w } else line = next
+  }
+  if (line) lines.push(line)
+  if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…' }
+  return lines
+}
+function fit(text, maxWidth, sizes, maxLines) {
+  for (const s of sizes) { const l = wrap(text, s, maxWidth, maxLines); if (l.length <= maxLines && !l.at(-1).endsWith('…')) return { size: s, lines: l } }
+  const s = sizes.at(-1); return { size: s, lines: wrap(text, s, maxWidth, maxLines) }
+}
+const tspans = (lines, x, y, lh) => lines.map((l, i) => `<tspan x="${x}" y="${y + i * lh}">${esc(l)}</tspan>`).join('')
+
+function textPanel({ x, y, width, titleSizes, maxTitleLines, subSize }) {
+  const t = fit(title, width, titleSizes, maxTitleLines)
+  const tLH = Math.round(t.size * 1.12)
+  const titleY = y + 70 + t.size
+  const subLines = subtitle ? wrap(subtitle, subSize, width, 3) : []
+  const subY = titleY + (t.lines.length - 1) * tLH + Math.round(subSize * 1.9)
+  const ruleY = (subLines.length ? subY + (subLines.length - 1) * Math.round(subSize * 1.35) : titleY + (t.lines.length - 1) * tLH) + 44
+  return `
+  <text x="${x}" y="${y + 20}" font-family="${C.ui}" font-weight="700" font-size="20" letter-spacing="2" fill="${C.accent}">${esc(kicker)}</text>
+  <path d="M${x} ${y + 40}H${x + width}" stroke="${C.rule}" stroke-width="2"/>
+  <text font-family="${C.heading}" font-weight="700" font-size="${t.size}" fill="${C.ink}">${tspans(t.lines, x, titleY, tLH)}</text>
+  ${subLines.length ? `<text font-family="${C.heading}" font-size="${subSize}" fill="${C.secondary}">${tspans(subLines, x, subY, Math.round(subSize * 1.35))}</text>` : ''}
+  <path d="M${x} ${ruleY}H${x + 64}" stroke="${C.accent}" stroke-width="5"/>
+  <text x="${x}" y="${ruleY + 46}" font-family="${C.ui}" font-weight="700" font-size="20" letter-spacing="2" fill="${C.ink}">${esc(byline)}</text>`
+}
+
+function render(svg, file, width) {
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: true } }).render().asPng()
+  fs.writeFileSync(path.join(outDir, file), png)
+  return file
+}
+
+fs.mkdirSync(outDir, { recursive: true })
+const written = []
+
+// 1200x627 share image: text on the left, art on the right.
+written.push(render(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="627" viewBox="0 0 1200 627">
+  <rect width="1200" height="627" fill="${C.bg}"/>
+  <image href="${art}" x="600" y="0" width="600" height="627" preserveAspectRatio="xMidYMid slice"/>
+  ${textPanel({ x: 60, y: 60, width: 500, titleSizes: [60, 54, 48, 42, 38], maxTitleLines: 4, subSize: 24 })}
+</svg>`, `${slug}-share.png`, 1200))
+
+// 1536x1024 cover: art only, for the Substack cover image (and any site that shows it).
+written.push(render(`<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <rect width="1536" height="1024" fill="${C.bg}"/>
+  <image href="${art}" x="0" y="0" width="1536" height="1024" preserveAspectRatio="xMidYMid slice"/>
+</svg>`, `${slug}-cover.png`, 1536))
+
+if (flag('portrait')) {
+  written.push(render(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <rect width="1080" height="1350" fill="${C.bg}"/>
+  <image href="${art}" x="0" y="640" width="1080" height="710" preserveAspectRatio="xMidYMid slice"/>
+  ${textPanel({ x: 72, y: 72, width: 936, titleSizes: [76, 68, 60, 54], maxTitleLines: 4, subSize: 30 })}
+</svg>`, `${slug}-portrait.png`, 1080))
+}
+console.log(JSON.stringify({ written: written.map(f => path.join(outDir, f)) }))

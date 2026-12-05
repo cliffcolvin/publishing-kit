@@ -1,0 +1,18 @@
+---
+title: ""
+subtitle: ""
+pillar: ""               # one of the pillar names in author.yaml
+status: draft            # draft | ready | published
+slug: ""
+created: {{date:YYYY-MM-DD}}
+published:               # YYYY-MM-DD, set by publish-article
+substack_url:            # set by the publish skill
+hero_image:              # assets/<file>.png, 1536x1024 preferred
+share_card:              # assets/<file>.png, 1200x630
+distribution:
+  x:                     # post URL once sent
+  linkedin:              # post URL once sent
+---
+
+Open with a story, not a thesis.
+

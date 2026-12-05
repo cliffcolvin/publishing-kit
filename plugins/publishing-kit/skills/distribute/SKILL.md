@@ -1,0 +1,26 @@
+---
+name: distribute
+description: Write and send the X and LinkedIn posts that share a published essay, with its image, after the author approves each post. Use after publish, when check-ready prepares a draft, or when the author asks to share, promote or post about an essay. Reads author.yaml for accounts and voice.
+---
+
+# Share an essay on X and LinkedIn
+
+Input: an essay in `<content_dir>/articles/published/` with a `substack_url`, and its `<slug>-share.png` (make it with `social-image` if missing). **Each post goes out only after the author's explicit yes in chat for that post.**
+
+## 1. Draft
+
+Write both from the essay itself, never by pasting its opening paragraph, following `voice.rules` and `voice.banned_punctuation`, checked with `write-plain-english` if installed.
+
+- **X:** one post, at most 280 characters including the link (any URL counts as 23), with the share image. Lead with the sharpest idea or number. At most one hashtag. Offer a 3 to 5 post thread only when the essay has a clear sequence.
+- **LinkedIn:** the share image goes **in the post**. If `distribution.linkedin_link_in_first_comment` is true (the default), the link goes **in the first comment**, because LinkedIn shows posts with outside links to fewer people, and the post ends with "Link to the full essay in the first comment." Post text: 120 to 250 words, a two-line hook that works before "see more", one concrete story or example, the one idea, an open question. Three hashtags at most. The comment is the link plus one short line.
+
+Show the image, both posts and the comment, and wait.
+
+## 2. Send (after the yes)
+
+- **X:** the X connector in Claude: `media_upload` the image, then `create_posts` with text, link and media. Capture the URL. If no X connector is connected, give the author the text and image path.
+- **LinkedIn:** no connector. In the built-in browser at linkedin.com (author signed in): "Start a post", add the image, paste the approved text, Post. Then open the new post, add the approved first comment, post it. If they aren't signed in, hand them the image path, text and comment.
+
+## 3. Record
+
+Write the post URLs into the essay's frontmatter under `distribution:` (`x:`, `linkedin:`), commit (`Distribute: <title>`) and push.
