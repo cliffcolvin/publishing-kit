@@ -8,6 +8,10 @@ This repo holds my essays, drafts included, as an Obsidian vault. It was created
 - `assets/`: images. Share images are 1200 x 627, covers 1536 x 1024.
 - `templates/`: `new-article.md` (Templater, automatic) and `article.md` (the same frontmatter, for inserting by hand).
 
+## Obsidian
+
+Open this folder in Obsidian with **Open folder as vault**, then Settings → Community plugins → turn off Restricted mode → Browse → **Templater** → Install → Enable. Its settings are already here, so new notes in `articles/drafts` get their frontmatter automatically. The full guide is the publishing-kit README.
+
 ## Writing and publishing
 
 1. In Obsidian (open this folder as a vault, with the Templater plugin enabled), create a new note. Answer the title, subtitle and topic prompts.
