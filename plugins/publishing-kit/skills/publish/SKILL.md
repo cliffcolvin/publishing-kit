@@ -15,10 +15,12 @@ Substack has **no publishing API and no MCP**. Claude publishes through the Subs
 
 In `<content_dir>/articles/drafts/`, take the file the author named, or every file with `status: ready`.
 
+**Lock the version first.** Run `node <scripts>/draft-lock.mjs check <file>`. If it reports uncommitted edits, the author may be mid-edit: show them `git diff --stat` for the file and ask whether to publish the text as it is now. Only on their yes, commit it (`Ready: <title>`, setting `status: ready` if needed). Then run `draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Everything below works from that locked version, and pre-flight fixes to the draft are committed before locking, never after. If check-ready already prepared this essay, use its lock.
+
 - Frontmatter: `title`, `subtitle`, `slug` (kebab-case), and `pillar` exactly one of the `pillars[].name` values.
 - Voice: apply `voice.rules`; remove anything in `voice.banned_punctuation` (replace by function: comma, colon, parenthesis or a new sentence). Use the `write-plain-english` skill if it is installed.
 - Claims: never invent numbers; label illustrative values as illustrative; replace colleagues' names with roles unless the author says otherwise.
-- Links are absolute. Images in the body are PNGs in `<content_dir>/assets/` with alt text (body images must be uploaded through Substack's editor, not pasted).
+- Links are absolute. Images in the body are PNGs or JPEGs in `<content_dir>/assets/` with alt text. Obsidian's `![[file.png]]` embeds are fine; the renderer converts them.
 
 Fix mechanical problems and list them. Ask before changing wording or argument.
 
@@ -28,7 +30,9 @@ If `<content_dir>/assets/<slug>-share.png` and `<slug>-cover.png` don't exist, r
 
 ## 3. Render the body
 
-`node <scripts>/render-html.mjs <draft.md> <content_dir>/.publish/<slug>.html` writes the HTML and prints element counts (`p`, `h2`, `li`, `pre`, `blockquote`, `a`, `em`, `strong`). Keep the counts for step 4.
+`node <scripts>/render-html.mjs <draft.md> <content_dir>/.publish/<slug>/post.html` writes the HTML and prints element counts (`p`, `h2`, `li`, `pre`, `blockquote`, `a`, `em`, `strong`, `img`) and `local_images`. Keep the counts for step 4.
+
+**Body images.** Substack can't load a file from the author's computer, so a pasted `<img>` with a local path shows as a broken image. If `local_images` has any entry marked `missing`, stop and tell the author which. Otherwise, until automatic upload is verified, replace each local `<img>` in the HTML with a paragraph `<p>[IMAGE: <file name>: <alt>]</p>` before pasting, and after the paste ask the author to swap each placeholder for the image in the Substack editor (click the placeholder, Insert image, pick the file from `assets/`, set the caption to the alt text, delete the placeholder). Their yes in step 4.7 includes confirming the images are in. Images that are already `https://` URLs paste as they are.
 
 ## 4. Create the post in Substack (built-in browser)
 
@@ -46,7 +50,7 @@ If `<content_dir>/assets/<slug>-share.png` and `<slug>-cover.png` don't exist, r
 4. Cover image: add `<slug>-cover.png` through the editor's post settings (Settings gear → social preview / thumbnail) when the author has approved it.
 5. `find` "Continue", click by ref. In the publish dialog, the tag combobox "Select or create tags": `scroll_to`, click by coordinate, type the pillar name, click the dropdown row. Add a `Featured` tag only if the author asks.
 6. Email: new essays follow `distribution.email_new_essays`, confirmed with the author; imports and backfills never email. To skip email, untick "Send via email and the Substack app" (button becomes "Publish now"), then choose "Publish on web only" in the second dialog.
-7. **Click the final publish button only after the author's yes in chat for this essay.**
+7. **Click the final publish button only after the author's yes in chat for this essay.** Immediately before clicking, run `draft-lock.mjs verify <file> <lock.json>`. If it fails, the essay changed after the author reviewed it: don't publish. Tell them, re-render from the new version, re-paste, and ask again.
 8. Get the URL: in the page, `fetch('/api/v1/archive?sort=new&limit=25')` returns `{posts:[...]}` with `canonical_url`. Substack may shorten long slugs.
 
 ## 5. Record it

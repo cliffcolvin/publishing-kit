@@ -15,5 +15,5 @@ Open this folder in Obsidian with **Open folder as vault**, then Settings → Co
 ## Writing and publishing
 
 1. In Obsidian (open this folder as a vault, with the Templater plugin enabled), create a new note. Answer the title, subtitle and topic prompts.
-2. Write. When it's ready, change `status: draft` to `status: ready`.
+2. Write. When it's ready, change `status: draft` to `status: ready` and commit. Only committed versions are prepared or published.
 3. Claude's hourly check prepares it (Substack version, image, X and LinkedIn posts) and asks you to approve. Or say "publish" in Claude to do it right away. Nothing goes public without your yes.
