@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Pin an essay to one exact version, so an approval can never publish text that changed after the
-// author reviewed it (for example, an edit saved after the essay was prepared).
+// Pin a blog post to one exact version, so an approval can never publish text that changed after the
+// author reviewed it (for example, an edit saved after the blog post was prepared).
 //
 //   node draft-lock.mjs check  <draft.md>              is this file marked ready?
 //   node draft-lock.mjs lock   <draft.md> <lock.json>  check, then record this version in lock.json

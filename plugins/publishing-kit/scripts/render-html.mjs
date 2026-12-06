@@ -1,19 +1,19 @@
 #!/usr/bin/env node
-// Render an essay's Markdown body (frontmatter stripped) to HTML for pasting into Substack, and
+// Render a blog post's Markdown body (frontmatter stripped) to HTML for pasting into Substack, and
 // print element counts so the paste can be checked. Usage:
-//   node render-html.mjs <essay.md> <out.html>
+//   node render-html.mjs <post.md> <out.html>
 //
 // Images: Obsidian embeds (![[file.png]] or ![[file.png|alt]]) become ordinary images. Every
 // image that points at a local file is listed in the printed "local_images", resolved to an
 // absolute path, with "missing": true when the file isn't there. Substack can't load a local
-// path, so a pasted local image shows as broken: the publish skill must not paste while
-// local_images is non-empty.
+// path, so a pasted local image shows as broken: the publish skill swaps each one for a
+// placeholder before pasting.
 import fs from 'node:fs'
 import path from 'node:path'
 import { marked } from 'marked'
 
 const [src, out] = process.argv.slice(2)
-if (!src || !out) { console.error('usage: render-html.mjs <essay.md> <out.html>'); process.exit(2) }
+if (!src || !out) { console.error('usage: render-html.mjs <post.md> <out.html>'); process.exit(2) }
 const srcDir = path.dirname(path.resolve(src))
 const vaultDir = findVault(srcDir)
 

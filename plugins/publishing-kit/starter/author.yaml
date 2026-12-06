@@ -14,8 +14,8 @@ publication:
   url: "https://CHANGE-ME.substack.com"  # or your custom domain, no trailing slash
   # Substack's root shows a subscribe wall to new visitors; link people to /archive instead.
 
-# Topics. Each essay's frontmatter `pillar:` must be one of these names, and the same name is
-# used as the Substack tag (sites and indexes file essays by that tag).
+# Topics. Each blog post's frontmatter `pillar:` must be one of these names, and the same name is
+# used as the Substack tag (sites and indexes file blog posts by that tag).
 pillars:
   - name: "CHANGE ME"
     summary: "One line on what this topic covers."
@@ -48,7 +48,7 @@ voice:
   banned_punctuation: []         # e.g. ["—"] to forbid em dashes
 
 distribution:
-  email_new_essays: true         # new essays email subscribers; imports and backfills never do
+  email_new_essays: true         # new blog posts email subscribers; imports and backfills never do
   linkedin_link_in_first_comment: true
 
 # Optional: steps specific to you that run after each publish (redeploys, redirects). Plain

@@ -1,9 +1,9 @@
 ---
 name: publish
-description: Publish an essay from the author's content repo to Substack through the Substack editor in the built-in browser, record it in the repo, and hand off to distribute. Use when the author says "publish", "ship it", "put it on Substack", approves a draft prepared by check-ready, or asks to backdate or edit a published Substack post. Reads author.yaml for the publication, topics and voice rules.
+description: Publish a blog post from the author's content repo to Substack through the Substack editor in the built-in browser, record it in the repo, and hand off to distribute. Use when the author says "publish", "ship it", "put it on Substack", approves a draft prepared by check-ready, or asks to backdate or edit a published Substack post. Reads author.yaml for the publication, topics and voice rules.
 ---
 
-# Publish an essay to Substack
+# Publish a blog post to Substack
 
 Substack has **no publishing API and no MCP**. Claude publishes through the Substack editor in the built-in browser while the author is signed in. Nothing goes public without the author's explicit yes **in chat**; `status: ready` in a file means "prepare it", never "approved".
 
@@ -15,7 +15,7 @@ Substack has **no publishing API and no MCP**. Claude publishes through the Subs
 
 In `<content_dir>/articles/drafts/`, take the file the author named, or every file with `status: ready`.
 
-**Lock the version first.** The frontmatter is the switch: run `node <scripts>/draft-lock.mjs check <file>`; a file the author named that isn't `status: ready` gets asked about, never silently changed. Make any pre-flight fixes the author agrees to, then run `draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Everything below works from that locked version; never write to the draft after locking until step 5. If check-ready already prepared this essay and its lock still verifies, use it.
+**Lock the version first.** The frontmatter is the switch: run `node <scripts>/draft-lock.mjs check <file>`; a file the author named that isn't `status: ready` gets asked about, never silently changed. Make any pre-flight fixes the author agrees to, then run `draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Everything below works from that locked version; never write to the draft after locking until step 5. If check-ready already prepared this blog post and its lock still verifies, use it.
 
 - Frontmatter: `title`, `subtitle`, `slug` (kebab-case), and `pillar` exactly one of the `pillars[].name` values.
 - Voice: apply `voice.rules`; remove anything in `voice.banned_punctuation` (replace by function: comma, colon, parenthesis or a new sentence). Use the `write-plain-english` skill if it is installed.
@@ -49,8 +49,8 @@ If `<content_dir>/assets/<slug>-share.png` and `<slug>-cover.png` don't exist, r
    Substack's content security policy blocks fetching the HTML from a local server, so it must be inline. Then count elements in `ed`: expect `p` = source `p` + `li` (each list item gets a `<p>`), `code` = inline `code` + `pre`. A mismatch means stop and look.
 4. Cover image: add `<slug>-cover.png` through the editor's post settings (Settings gear → social preview / thumbnail) when the author has approved it.
 5. `find` "Continue", click by ref. In the publish dialog, the tag combobox "Select or create tags": `scroll_to`, click by coordinate, type the pillar name, click the dropdown row. Add a `Featured` tag only if the author asks.
-6. Email: new essays follow `distribution.email_new_essays`, confirmed with the author; imports and backfills never email. To skip email, untick "Send via email and the Substack app" (button becomes "Publish now"), then choose "Publish on web only" in the second dialog.
-7. **Click the final publish button only after the author's yes in chat for this essay.** Immediately before clicking, run `draft-lock.mjs verify <file> <lock.json>`. If it fails, the essay changed after the author reviewed it: don't publish. Tell them, re-render from the new version, re-paste, and ask again.
+6. Email: new blog posts follow `distribution.email_new_essays`, confirmed with the author; imports and backfills never email. To skip email, untick "Send via email and the Substack app" (button becomes "Publish now"), then choose "Publish on web only" in the second dialog.
+7. **Click the final publish button only after the author's yes in chat for this blog post.** Immediately before clicking, run `draft-lock.mjs verify <file> <lock.json>`. If it fails, the blog post changed after the author reviewed it: don't publish. Tell them, re-render from the new version, re-paste, and ask again.
 8. Get the URL: in the page, `fetch('/api/v1/archive?sort=new&limit=25')` returns `{posts:[...]}` with `canonical_url`. Substack may shorten long slugs.
 
 ## 5. Record it

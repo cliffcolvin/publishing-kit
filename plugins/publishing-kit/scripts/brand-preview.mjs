@@ -41,8 +41,8 @@ const ROLES = [
 const fontsUsed = new Set()
 const sample = spec.sample || {}
 const headline = sample.headline || 'What would your team build if nobody needed to be right?'
-const dek = sample.dek || 'A short subtitle that sets up the question the essay works through.'
-const para = sample.paragraph || 'Every essay opens with something real: a decision, a conversation, a number that did not add up. This paragraph shows how body text, links and emphasis read in this direction, at the size people will actually read it.'
+const dek = sample.dek || 'A short subtitle that sets up the question the blog post works through.'
+const para = sample.paragraph || 'Every blog post opens with something real: a decision, a conversation, a number that did not add up. This paragraph shows how body text, links and emphasis read in this direction, at the size people will actually read it.'
 
 const summary = []
 const sections = spec.directions.map(d => {

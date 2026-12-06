@@ -2,7 +2,7 @@
 
 A private Claude plugin for writers who publish on Substack and share on X and LinkedIn. You write in Obsidian; Claude checks the draft, makes an on-brand image with your ChatGPT account, publishes to Substack, and posts to X and LinkedIn. Nothing goes public until you say yes.
 
-The shared skills live in this repo and update for everyone. Your essays, brand kit and settings live in **your own private content repo**, which the plugin's setup creates for you.
+The shared skills live in this repo and update for everyone. Your blog posts, brand kit and settings live in **your own private content repo**, which the plugin's setup creates for you.
 
 ## How it works
 
@@ -10,7 +10,7 @@ The shared skills live in this repo and update for everyone. Your essays, brand 
 2. **Mark it ready** by changing `status: draft` to `status: ready`. That frontmatter line is the switch; a draft still saying `draft` is never prepared or published.
 3. **Claude prepares it**, either on its hourly check or when you say "publish". It pre-flights the draft against your voice rules, converts it for Substack, makes the image in your ChatGPT project, adds your title to it, and drafts the X post, the LinkedIn post and the LinkedIn first comment.
 4. **You approve.** Claude shows you everything and asks. A `status: ready` line is never treated as approval; only your yes in chat is.
-5. **Claude publishes:** to Substack (through the Substack editor in Claude's built-in browser), then to X, then to LinkedIn, with the image in the post and the essay link in the first comment. It records the URLs back in your repo.
+5. **Claude publishes:** to Substack (through the Substack editor in Claude's built-in browser), then to X, then to LinkedIn, with the image in the post and the blog post link in the first comment. It records the URLs back in your repo.
 
 ## Before you start
 
@@ -57,7 +57,7 @@ Claude walks you through the rest of this page and does most of it for you. It g
 What it does:
 
 1. **Creates your content repo**, by default `~/writing` on your computer and `<your GitHub login>/writing` as a private GitHub repo, from the plugin's starter. If you already have a repo (a blog or site), it adds the files there instead.
-2. **Fills in `author.yaml`** with you: byline, Substack publication name and URL, X handle, LinkedIn profile, whether new essays email your subscribers.
+2. **Fills in `author.yaml`** with you: byline, Substack publication name and URL, X handle, LinkedIn profile, whether new blog posts email your subscribers.
 3. **Builds your brand kit** in `brand/` (see below).
 4. **Sets up Obsidian** with you (see below).
 5. **Gets your accounts signed in** inside Claude's built-in browser: Substack, LinkedIn, X and ChatGPT. You type your own passwords; Claude never does.
@@ -100,7 +100,7 @@ Setup does this for you:
 2. It opens your vault in Obsidian.
 3. **Your one click:** Obsidian asks whether to trust the vault's plugins. Click **Trust author and enable plugins**.
 4. **Your one toggle:** open **Settings → Templater** and turn on **Trigger Templater on new file creation** (accept the warning); leave the mode on **Folder templates**. Since Templater 2.27 this is a per-computer security setting that no file can turn on, so everyone does it once on each computer.
-5. Test it: create a new note (Ctrl/Cmd+N). Templater asks for the **title**, a one-line **subtitle** and the **topic**, renames the file to the title's slug (for example `my-first-essay.md`), and writes the frontmatter. Delete the test note afterward.
+5. Test it: create a new note (Ctrl/Cmd+N). Templater asks for the **title**, a one-line **subtitle** and the **topic**, renames the file to the title's slug (for example `my-first-post.md`), and writes the frontmatter. Delete the test note afterward.
 
 To do it by hand instead: in Obsidian, **Open folder as vault** and pick your content folder (the folder `content_dir` points to, `~/writing` by default), then **Settings → Community plugins** → turn on community plugins → **Browse** → **Templater** → **Install** → **Enable**. Or run `bash <plugin>/scripts/install-templater.sh <vault folder>`.
 
@@ -125,15 +125,15 @@ To add the frontmatter to an existing note by hand, use Obsidian's **Insert temp
 
 Your yes approves the exact version you reviewed. Claude records it and checks again right before clicking Publish in Substack; if the file changed in between, even by one character, it stops, prepares the new version and asks you again.
 
-**Images in the essay:** paste or drag them into the note in Obsidian as usual; they're saved in `assets/`. Substack can't read files from your computer, so for now Claude puts a marked placeholder where each image goes and asks you to insert the image in the Substack editor before you approve. Images that are already web links (`https://…`) go through as they are.
+**Images in the blog post:** paste or drag them into the note in Obsidian as usual; they're saved in `assets/`. Substack can't read files from your computer, so for now Claude puts a marked placeholder where each image goes and asks you to insert the image in the Substack editor before you approve. Images that are already web links (`https://…`) go through as they are.
 
-After publishing, the essay moves to `articles/published/` with its Substack URL, publish date and social post URLs in its frontmatter.
+After publishing, the blog post moves to `articles/published/` with its Substack URL, publish date and social post URLs in its frontmatter.
 
 Other things you can ask for:
 
-- "share <essay>" posts an already-published essay to X and LinkedIn.
-- "backdate <essay> to <date>" changes a Substack post's displayed date.
-- "make a social image for <essay>" makes just the image.
+- "share <blog post>" posts an already-published blog post to X and LinkedIn.
+- "backdate <blog post> to <date>" changes a Substack post's displayed date.
+- "make a social image for <blog post>" makes just the image.
 - "anything ready to publish?" runs the hourly check now.
 
 ## The hourly check
@@ -156,14 +156,14 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 | `images.chatgpt_project`, `images.chatgpt_project_url`, `images.brand_folder` | Your ChatGPT image project, and an optional Google Drive brand folder |
 | `brand_kit` | Your brand kit folder (default `brand`) |
 | `voice.rules`, `voice.banned_punctuation` | The voice rules applied to drafts and social posts |
-| `distribution.email_new_essays`, `distribution.linkedin_link_in_first_comment` | Whether new essays email subscribers; where the LinkedIn link goes |
+| `distribution.email_new_essays`, `distribution.linkedin_link_in_first_comment` | Whether new blog posts email subscribers; where the LinkedIn link goes |
 | `after_publish_notes` | Your own extra steps after each publish, in plain English (for example a site redeploy) |
 
 ## Troubleshooting
 
 - **Share image text looks like a typewriter font:** your brand fonts aren't installed. Install them (Lora and Inter are free from Google Fonts) or change the fonts in `brand/brand.yaml`.
 - **"client-not-enrolled" from the X connector:** see Accounts above; set `x_method: browser` for now.
-- **A new essay doesn't show on a site that lists your Substack posts:** Substack's archive and RSS feed lag behind its post pages. Wait, rather than rebuilding anything.
+- **A new blog post doesn't show on a site that lists your Substack posts:** Substack's archive and RSS feed lag behind its post pages. Wait, rather than rebuilding anything.
 - **Substack's home page shows a subscribe screen:** that's Substack's welcome page for new visitors and can't be turned off. Share `<your publication>/archive` or a post link instead.
 - **`git push` to GitHub suddenly fails after a GitHub CLI update:** run `gh auth setup-git` again.
 - **Something's off in general:** say "set up the publishing kit" to re-check every step.

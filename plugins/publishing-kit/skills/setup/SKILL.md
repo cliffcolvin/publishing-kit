@@ -27,7 +27,7 @@ Either way, record where it is so every skill can find it from any folder: write
 
 ## 3. Fill in author.yaml together
 
-Ask for each value and write it in: byline name and uppercase share-card byline; Substack publication name and URL (custom domain if they have one); their topics (2 to 5 pillar names, each a short phrase, plus a one-line summary each); X handle; LinkedIn profile URL; whether new essays should email subscribers. Leave no CHANGE ME behind.
+Ask for each value and write it in: byline name and uppercase share-card byline; Substack publication name and URL (custom domain if they have one); their topics (2 to 5 pillar names, each a short phrase, plus a one-line summary each); X handle; LinkedIn profile URL; whether new blog posts should email subscribers. Leave no CHANGE ME behind.
 
 Then the brand: if `<brand_kit>/BRAND.md` still says "Not written yet", run the `brand-kit` skill now (it imports an existing kit or interviews them, and fills in topics, voice rules and colors). Don't ask for topics, voice or colors separately when brand-kit will cover them.
 
@@ -63,4 +63,4 @@ Create a local scheduled task in Claude Desktop that runs every hour in their co
 
 ## 9. Finish
 
-Summarize what's set up and what's left, and suggest a first run: write a short test essay, mark it `status: ready`, and say "publish".
+Summarize what's set up and what's left, and suggest a first run: write a short test blog post, mark it `status: ready`, and say "publish".

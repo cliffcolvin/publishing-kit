@@ -1,20 +1,20 @@
 ---
 name: distribute
-description: Write and send the X and LinkedIn posts that share a published essay, with its image, after the author approves each post. Use after publish, when check-ready prepares a draft, or when the author asks to share, promote or post about an essay. Reads author.yaml for accounts and voice.
+description: Write and send the X and LinkedIn posts that share a published blog post, with its image, after the author approves each post. Use after publish, when check-ready prepares a draft, or when the author asks to share, promote or post about a blog post. Reads author.yaml for accounts and voice.
 ---
 
-# Share an essay on X and LinkedIn
+# Share a blog post on X and LinkedIn
 
 **Find the content repo:** use the current folder if it (or a parent) has `author.yaml`; otherwise read `content_repo` from `~/.config/publishing-kit/config.yaml`; otherwise ask the author and offer to save the answer there.
 
-Input: an essay in `<content_dir>/articles/published/` with a `substack_url`, and its `<slug>-share.png` (make it with `social-image` if missing). **Each post goes out only after the author's explicit yes in chat for that post.**
+Input: a blog post in `<content_dir>/articles/published/` with a `substack_url`, and its `<slug>-share.png` (make it with `social-image` if missing). **Each post goes out only after the author's explicit yes in chat for that post.**
 
 ## 1. Draft
 
-Write both from the essay itself, never by pasting its opening paragraph, following `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`, checked with `write-plain-english` if installed.
+Write both from the blog post itself, never by pasting its opening paragraph, following `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`, checked with `write-plain-english` if installed.
 
-- **X:** one post, at most 280 characters including the link (any URL counts as 23), with the share image. Lead with the sharpest idea or number. At most one hashtag. Offer a 3 to 5 post thread only when the essay has a clear sequence.
-- **LinkedIn:** the share image goes **in the post**. If `distribution.linkedin_link_in_first_comment` is true (the default), the link goes **in the first comment**, because LinkedIn shows posts with outside links to fewer people, and the post ends with "Link to the full essay in the first comment." Post text: 120 to 250 words, a two-line hook that works before "see more", one concrete story or example, the one idea, an open question. Three hashtags at most. The comment is the link plus one short line.
+- **X:** one post, at most 280 characters including the link (any URL counts as 23), with the share image. Lead with the sharpest idea or number. At most one hashtag. Offer a 3 to 5 post thread only when the blog post has a clear sequence.
+- **LinkedIn:** the share image goes **in the post**. If `distribution.linkedin_link_in_first_comment` is true (the default), the link goes **in the first comment**, because LinkedIn shows posts with outside links to fewer people, and the post ends with "Link to the full blog post in the first comment." Post text: 120 to 250 words, a two-line hook that works before "see more", one concrete story or example, the one idea, an open question. Three hashtags at most. The comment is the link plus one short line.
 
 Show the image, both posts and the comment, and wait.
 
@@ -25,4 +25,4 @@ Show the image, both posts and the comment, and wait.
 
 ## 3. Record
 
-Write the post URLs into the essay's frontmatter under `distribution:` (`x:`, `linkedin:`), commit (`Distribute: <title>`) and push.
+Write the post URLs into the blog post's frontmatter under `distribution:` (`x:`, `linkedin:`), commit (`Distribute: <title>`) and push.

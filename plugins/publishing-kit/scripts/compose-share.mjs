@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Compose on-brand images for an essay from its art and author.yaml. Titles are always set here,
+// Compose on-brand images for a blog post from its art and author.yaml. Titles are always set here,
 // never by an image model. Usage:
 //   node compose-share.mjs --author author.yaml --art art.png --title "..." [--subtitle "..."]
-//        --out-dir assets --slug my-essay [--portrait]
+//        --out-dir assets --slug my-post [--portrait]
 // Writes <slug>-share.png (1200x627) and <slug>-cover.png (1536x1024, art only), plus
 // <slug>-portrait.png (1080x1350) with --portrait.
 import fs from 'node:fs'

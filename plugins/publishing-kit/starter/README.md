@@ -1,10 +1,10 @@
 # My writing
 
-This repo holds my essays, drafts included, as an Obsidian vault. It was created by the publishing-kit `setup` skill, and the publishing-kit Claude plugin publishes from it.
+This repo holds my blog posts, drafts included, as an Obsidian vault. It was created by the publishing-kit `setup` skill, and the publishing-kit Claude plugin publishes from it.
 
 - `author.yaml`: my publication, topics, social accounts and brand. The skills read it.
 - `articles/drafts/`: work in progress. New notes land here and get their frontmatter from Templater.
-- `articles/published/`: essays that are live on Substack, with their URLs.
+- `articles/published/`: blog posts that are live on Substack, with their URLs.
 - `assets/`: images. Share images are 1200 x 627, covers 1536 x 1024.
 - `templates/`: `new-article.md` (Templater, automatic) and `article.md` (the same frontmatter, for inserting by hand).
 

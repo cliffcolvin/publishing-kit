@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "publishing-kit",
-      "description": "Publish essays from your own content repo to Substack, make on-brand images with ChatGPT, and share them on X and LinkedIn, with an hourly check for ready drafts.",
+      "description": "Publish blog posts from your own content repo to Substack, make on-brand images with ChatGPT, and share them on X and LinkedIn, with an hourly check for ready drafts.",
       "source": "./plugins/publishing-kit",
       "category": "productivity"
     }
