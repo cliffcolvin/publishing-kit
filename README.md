@@ -99,11 +99,12 @@ Setup does this for you:
 1. It downloads the **Templater** plugin (from its official GitHub release, found through Obsidian's plugin registry) into your vault and turns it on. Its settings are already in your repo: new files in `articles/drafts` automatically get `templates/new-article.md`.
 2. It opens your vault in Obsidian.
 3. **Your one click:** Obsidian asks whether to trust the vault's plugins. Click **Trust author and enable plugins**.
-4. Test it: create a new note (Ctrl/Cmd+N). Templater asks for the **title**, a one-line **subtitle** and the **topic**, renames the file to the title's slug (for example `my-first-essay.md`), and writes the frontmatter. Delete the test note afterward.
+4. **Your one toggle:** open **Settings → Templater** and turn on **Trigger Templater on new file creation** (accept the warning); leave the mode on **Folder templates**. Since Templater 2.27 this is a per-computer security setting that no file can turn on, so everyone does it once on each computer.
+5. Test it: create a new note (Ctrl/Cmd+N). Templater asks for the **title**, a one-line **subtitle** and the **topic**, renames the file to the title's slug (for example `my-first-essay.md`), and writes the frontmatter. Delete the test note afterward.
 
 To do it by hand instead: in Obsidian, **Open folder as vault** and pick your content folder (the folder `content_dir` points to, `~/writing` by default), then **Settings → Community plugins** → turn on community plugins → **Browse** → **Templater** → **Install** → **Enable**. Or run `bash <plugin>/scripts/install-templater.sh <vault folder>`.
 
-If the prompts don't appear: check that Templater is enabled, and that Templater's **Trigger Templater on new file creation** setting uses folder templates, with `articles/drafts` mapped to `templates/new-article.md`.
+If the prompts don't appear, the step 4 toggle is almost always the cause. Also check that the folder templates list maps `articles/drafts` to `templates/new-article.md`.
 
 To add the frontmatter to an existing note by hand, use Obsidian's **Insert template** command with `templates/article.md`.
 
