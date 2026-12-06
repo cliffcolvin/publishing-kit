@@ -1,6 +1,6 @@
 # Publishing kit
 
-A Claude plugin for writers who publish on Substack and share on X and LinkedIn. You write in Obsidian; Claude checks the draft, makes an on-brand image (with ChatGPT, free or paid, or without it), publishes to Substack, and posts to X and LinkedIn. Nothing goes public until you say yes.
+A Claude plugin for writers who publish on Substack and share on X and LinkedIn. You write in Obsidian; Claude checks the draft, makes an on-brand image (with ChatGPT, free or paid, or without it), publishes to Substack, and posts to X and LinkedIn. Nothing goes public until you ask for it.
 
 The shared skills live in this repo and update for everyone. Your blog posts, brand kit and settings live in **your own private content repo**, which the plugin's setup creates for you.
 
@@ -8,9 +8,10 @@ The shared skills live in this repo and update for everyone. Your blog posts, br
 
 1. **Write** a draft in Obsidian. New notes get their frontmatter (title, subtitle, topic, slug, date) automatically from the Templater plugin.
 2. **Mark it ready** by changing `status: draft` to `status: ready`. That frontmatter line is the switch; a draft still saying `draft` is never prepared or published.
-3. **Claude prepares it**, either on its hourly check or when you say "publish". It pre-flights the draft against your voice rules, converts it for Substack, makes the image (in ChatGPT, or with the plugin's own art), adds your title to it, and drafts the X post, the LinkedIn post and the LinkedIn first comment.
-4. **You approve.** Claude shows you everything and asks. A `status: ready` line is never treated as approval; only your yes in chat is.
-5. **Claude publishes:** to Substack (through the Substack editor in Claude's built-in browser), then to X, then to LinkedIn, with the image in the post and the blog post link in the first comment. It records the URLs back in your repo.
+3. **Say "publish".** That's your approval. Claude pre-flights the draft against your voice rules, converts it for Substack, makes the image (in ChatGPT, or with the plugin's own art), adds two subscribe buttons, publishes to Substack, then posts to X and LinkedIn (image in the post, link in the first comment), all in one run. It reports the links at the end and records them in your repo.
+4. **Or let the hourly check find it.** Because nobody asked, the hourly check only prepares the blog post and the social posts, then asks you. A `status: ready` line on its own is never approval.
+
+Prefer to review every post first? Set `distribution.confirm_before_publishing: true` in `author.yaml`.
 
 ## Before you start
 
@@ -133,10 +134,12 @@ If ChatGPT hits its image limit or isn't signed in, Claude uses the plugin's own
 1. In Obsidian, create a new note and answer the prompts.
 2. Write. Open with a story or observation; your brand kit's voice rules apply.
 3. When it's done, change `status: draft` to `status: ready`. Leave it at `draft` while you're still editing.
-4. Within the hour, Claude prepares it and sends a notification. Or say **"publish"** to do it now.
-5. Review the Substack version, the image and the social posts. Reply **yes**, ask for changes, or say **not yet**.
+4. Say **"publish"** (or "publish <blog post>") and Claude publishes it to Substack, X and LinkedIn in one run. Wording suggestions from the pre-flight come in the final report; Claude publishes your text as written.
+5. Or wait: within the hour Claude prepares it and sends a notification. Reply **yes**, ask for changes, or say **not yet**.
 
-Your yes approves the exact version you reviewed. Claude records it and checks again right before clicking Publish in Substack; if the file changed in between, even by one character, it stops, prepares the new version and asks you again.
+Claude locks the exact version it starts from and checks again right before clicking Publish in Substack; if the file changed in between, even by one character, it stops and asks.
+
+**Subscribe buttons:** every blog post gets two Substack subscribe buttons, one after the opening and one at the end. Turn them off with `distribution.subscribe_buttons: false`, or use `subscribe_button_style: caption` for the version with a line of text.
 
 **Images in the blog post:** paste or drag them into the note in Obsidian as usual; they're saved in `assets/`. Substack can't read files from your computer, so for now Claude puts a marked placeholder where each image goes and asks you to insert the image in the Substack editor before you approve. Images that are already web links (`https://…`) go through as they are.
 
@@ -170,6 +173,8 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 | `images.chatgpt_project`, `images.chatgpt_project_url`, `images.brand_folder` | Your ChatGPT image project, and an optional Google Drive brand folder |
 | `brand_kit` | Your brand kit folder (default `brand`) |
 | `voice.rules`, `voice.banned_punctuation` | The voice rules applied to drafts and social posts |
+| `distribution.confirm_before_publishing` | `false` (default): saying "publish" publishes everywhere in one run. `true`: review every post first |
+| `distribution.subscribe_buttons`, `distribution.subscribe_button_style` | Two subscribe buttons in each post (default on); `button` or `caption` |
 | `distribution.email_new_essays`, `distribution.linkedin_link_in_first_comment` | Whether new blog posts email subscribers; where the LinkedIn link goes |
 | `after_publish_notes` | Your own extra steps after each publish, in plain English (for example a site redeploy) |
 
@@ -184,7 +189,7 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 
 ## Platform terms and your accounts
 
-This plugin works by having Claude use Substack, LinkedIn, X and ChatGPT in a browser where you're signed in, the way you would. Every blog post and social post waits for your yes before it goes out, and Claude never types your passwords. Even so, you're responsible for how your accounts are used. Read each platform's terms before you start: some, LinkedIn and X among them, restrict automated posting. If a platform's terms don't allow it, write the posts with Claude and post them yourself.
+This plugin works by having Claude use Substack, LinkedIn, X and ChatGPT in a browser where you're signed in, the way you would. Nothing goes out unless you asked for it (a scheduled run only prepares and asks), and Claude never types your passwords. Even so, you're responsible for how your accounts are used. Read each platform's terms before you start: some, LinkedIn and X among them, restrict automated posting. If a platform's terms don't allow it, write the posts with Claude and post them yourself.
 
 The Substack, LinkedIn and X steps depend on how those sites look and work today. When a site changes, a step can break until the plugin is updated. Please open an issue when that happens.
 

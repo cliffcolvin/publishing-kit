@@ -54,6 +54,12 @@ voice:
   banned_punctuation: []         # e.g. ["—"] to forbid em dashes
 
 distribution:
+  # Asking Claude to publish is the approval: it publishes to Substack, X and LinkedIn in one run
+  # and reports the links. Set true to review every post before it goes out. The hourly check
+  # always asks, whatever this says.
+  confirm_before_publishing: false
+  subscribe_buttons: true        # two Substack subscribe buttons: after the opening and at the end
+  subscribe_button_style: "button"  # "button" or "caption" (button with a short line of text)
   email_new_essays: true         # new blog posts email subscribers; imports and backfills never do
   linkedin_link_in_first_comment: true
 

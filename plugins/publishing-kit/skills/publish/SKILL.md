@@ -5,7 +5,9 @@ description: Publish a blog post from the author's content repo to Substack thro
 
 # Publish a blog post to Substack
 
-Substack has **no publishing API and no MCP**. Claude publishes through the Substack editor in the built-in browser while the author is signed in. Nothing goes public without the author's explicit yes **in chat**; `status: ready` in a file means "prepare it", never "approved".
+Substack has **no publishing API and no MCP**. Claude publishes through the Substack editor in the built-in browser while the author is signed in. **The author asking to publish is the approval.** When the author runs this skill or says "publish" (naming a blog post, or meaning every draft marked `status: ready`), publish the locked version to Substack and then share it on X and LinkedIn in one run, without stopping to ask, unless `distribution.confirm_before_publishing` in author.yaml is `true`. Report what went out, with links, at the end. A `status: ready` line on its own is never approval: an unattended run (the hourly `check-ready`) only prepares and asks.
+
+Stop and ask only for real blockers: required frontmatter missing, a body image file that doesn't exist, body images that must be inserted by hand (step 3), a sign-in page, a failed version check (step 4.8), or Substack behaving differently from these steps. Wording and argument suggestions from pre-flight don't block: list them in the final report.
 
 ## 0. Load the author's settings
 
@@ -22,17 +24,17 @@ In `<content_dir>/articles/drafts/`, take the file the author named, or every fi
 - Claims: never invent numbers; label illustrative values as illustrative; replace colleagues' names with roles unless the author says otherwise.
 - Links are absolute. Images in the body are PNGs or JPEGs in `<content_dir>/assets/` with alt text. Obsidian's `![[file.png]]` embeds are fine; the renderer converts them.
 
-Fix mechanical problems and list them. Ask before changing wording or argument.
+Fix mechanical problems (frontmatter format, banned punctuation) and list them. Never change wording or argument without asking: put those suggestions in the final report and publish the author's text as written.
 
 ## 2. Make the image
 
-If `<content_dir>/assets/<slug>-share.png` and `<slug>-cover.png` don't exist, run the `social-image` skill and get the author's OK on them.
+If `<content_dir>/assets/<slug>-share.png` and `<slug>-cover.png` don't exist, run the `social-image` skill. When the author ran publish, use the images without asking (unless `confirm_before_publishing` is true) and show them in the final report.
 
 ## 3. Render the body
 
 `node <scripts>/render-html.mjs <draft.md> <content_dir>/.publish/<slug>/post.html` writes the HTML and prints element counts (`p`, `h2`, `li`, `pre`, `blockquote`, `a`, `em`, `strong`, `img`) and `local_images`. Keep the counts for step 4.
 
-**Body images.** Substack can't load a file from the author's computer, so a pasted `<img>` with a local path shows as a broken image. If `local_images` has any entry marked `missing`, stop and tell the author which. Otherwise, until automatic upload is verified, replace each local `<img>` in the HTML with a paragraph `<p>[IMAGE: <file name>: <alt>]</p>` before pasting, and after the paste ask the author to swap each placeholder for the image in the Substack editor (click the placeholder, Insert image, pick the file from `assets/`, set the caption to the alt text, delete the placeholder). Their yes in step 4.7 includes confirming the images are in. Images that are already `https://` URLs paste as they are.
+**Body images.** Substack can't load a file from the author's computer, so a pasted `<img>` with a local path shows as a broken image. If `local_images` has any entry marked `missing`, stop and tell the author which. Otherwise, until automatic upload is verified, replace each local `<img>` in the HTML with a paragraph `<p>[IMAGE: <file name>: <alt>]</p>` before pasting, and after the paste ask the author to swap each placeholder for the image in the Substack editor (click the placeholder, Insert image, pick the file from `assets/`, set the caption to the alt text, delete the placeholder). Wait for them to say the images are in before step 4.8; this is the one hand-off a publish run can't skip. Images that are already `https://` URLs paste as they are.
 
 ## 4. Create the post in Substack (built-in browser)
 
@@ -47,11 +49,12 @@ If `<content_dir>/assets/<slug>-share.png` and `<slug>-cover.png` don't exist, r
    ed.dispatchEvent(new ClipboardEvent('paste', {clipboardData: dt, bubbles: true, cancelable: true}));
    ```
    Substack's content security policy blocks fetching the HTML from a local server, so it must be inline. Then count elements in `ed`: expect `p` = source `p` + `li` (each list item gets a `<p>`), `code` = inline `code` + `pre`. A mismatch means stop and look.
-4. Cover image: add `<slug>-cover.png` through the editor's post settings (Settings gear → social preview / thumbnail) when the author has approved it.
-5. `find` "Continue", click by ref. In the publish dialog, the tag combobox "Select or create tags": `scroll_to`, click by coordinate, type the pillar name, click the dropdown row. Add a `Featured` tag only if the author asks.
-6. Email: new blog posts follow `distribution.email_new_essays`, confirmed with the author; imports and backfills never email. To skip email, untick "Send via email and the Substack app" (button becomes "Publish now"), then choose "Publish on web only" in the second dialog.
-7. **Click the final publish button only after the author's yes in chat for this blog post.** Immediately before clicking, run `draft-lock.mjs verify <file> <lock.json>`. If it fails, the blog post changed after the author reviewed it: don't publish. Tell them, re-render from the new version, re-paste, and ask again.
-8. Get the URL: in the page, `fetch('/api/v1/archive?sort=new&limit=25')` returns `{posts:[...]}` with `canonical_url`. Substack may shorten long slugs.
+4. **Subscribe buttons**, unless `distribution.subscribe_buttons` in author.yaml is `false`: every new blog post gets two Substack subscribe buttons, one after the opening section (before the first `##` heading, or after the third paragraph if there is none) and one at the very end. Insert them with the editor's own control, not pasted HTML: put the cursor on an empty line at that spot, open the toolbar's **Button** menu (or the `+`/insert menu) and choose **Subscribe** (or "Subscribe with caption" if `distribution.subscribe_button_style` is `caption`). Then check both are in the editor: `find` "Subscribe" inside the post body should return two buttons, and a screenshot should show them in the right places. If Substack's menu has changed and you can't find the control, don't guess: finish the rest and list "add subscribe buttons" in the final report. Imports and backfills of old posts get them too unless the author says otherwise.
+5. Cover image: add `<slug>-cover.png` through the editor's post settings (Settings gear → social preview / thumbnail) (no separate approval needed when the author ran publish).
+6. `find` "Continue", click by ref. In the publish dialog, the tag combobox "Select or create tags": `scroll_to`, click by coordinate, type the pillar name, click the dropdown row. Add a `Featured` tag only if the author asks.
+7. Email: new blog posts follow `distribution.email_new_essays` (no separate confirmation); imports and backfills never email. To skip email, untick "Send via email and the Substack app" (button becomes "Publish now"), then choose "Publish on web only" in the second dialog.
+8. **Click the final publish button** when the author ran publish for this blog post (or said yes to it after `check-ready`). Immediately before clicking, run `draft-lock.mjs verify <file> <lock.json>`. If it fails, the blog post changed after the author reviewed it: don't publish. Tell them, re-render from the new version, re-paste, and ask again.
+9. Get the URL: in the page, `fetch('/api/v1/archive?sort=new&limit=25')` returns `{posts:[...]}` with `canonical_url`. Substack may shorten long slugs.
 
 ## 5. Record it
 
