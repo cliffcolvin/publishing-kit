@@ -24,10 +24,10 @@ The frontmatter is the switch: a file in `articles/drafts/` is ready when it say
 Prepare instead of publishing:
 
 - Lock each ready file: `node <scripts>/draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Prepare from that version only, and never write to the draft file while preparing.
-- Run the `publish` skill's pre-flight (step 1) and render (step 3), `social-image` up to the composed share image and cover, and the `distribute` drafting rules (step 1) without sending.
-- Save everything to `<content_dir>/.publish/<slug>/` beside `lock.json`: `post.html`, `share.png`, `cover.png`, `x.txt`, `linkedin.txt`, `linkedin-comment.txt`, `notes.md`. Don't commit `.publish/`.
+- Run the `publish` skill's pre-flight (step 1) and render (step 3), `social-image` up to the composed share image and cover, and `distribute` steps 1 and 2 up to drafting, without sending.
+- Save everything to `<content_dir>/.publish/<slug>/` beside `lock.json`: `post.html`, `share.png`, `cover.png`, one text file per chosen platform (`x-post.txt`, `x-thread.txt` with posts separated by a line holding `---`, `linkedin-post.txt` and `linkedin-comment.txt`), `notes.md`. Don't commit `.publish/`.
 - Notify: "N blog post(s) ready to publish: <titles>. Open Claude to review." In the session, show each one and ask: "Publish <title> (version <first 8 characters of hash>) to Substack and share it? (yes / changes / not yet)".
-- On the yes: `draft-lock.mjs verify` first; if the file changed, prepare the new version and ask again. Otherwise run `publish` steps 4 and 5, then `distribute` steps 2 and 3 with the prepared posts.
+- On the yes: `draft-lock.mjs verify` first; if the file changed, prepare the new version and ask again. Otherwise run `publish` steps 4 and 5, then send the prepared posts through their platform skills and run `distribute` step 3.
 
 ## Notes
 

@@ -149,7 +149,8 @@ After publishing, the blog post moves to `articles/published/` with its Substack
 
 Other things you can ask for:
 
-- "share <blog post>" posts an already-published blog post to X and LinkedIn.
+- "share <blog post>" posts an already-published blog post to X and LinkedIn. Say where ("as an X thread and on LinkedIn") or list it in the blog post's `share_to:` frontmatter.
+- "post on X about ...", "write an X thread on ...", "LinkedIn post about ..." posts on its own, no blog post needed (`x-post`, `x-thread`, `linkedin-post`).
 - "backdate <blog post> to <date>" changes a Substack post's displayed date.
 - "make a social image for <blog post>" makes just the image.
 - "anything ready to publish?" runs the hourly check now.
@@ -206,7 +207,7 @@ MIT. See [LICENSE](LICENSE).
 .claude-plugin/marketplace.json     the marketplace (this repo)
 plugins/publishing-kit/
   .claude-plugin/plugin.json        plugin manifest and version
-  skills/                           setup, brand-kit, check-ready, publish, social-image, distribute
+  skills/                           setup, brand-kit, check-ready, publish, social-image, distribute, x-post, x-thread, linkedin-post
   scripts/                          render-html.mjs, compose-share.mjs, brand-preview.mjs (npm install once)
   starter/                          copied into each new content repo (vault, templates, author.yaml, brand/)
 ```
