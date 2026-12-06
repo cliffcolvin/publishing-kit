@@ -25,7 +25,9 @@ If they already have a repo (like an existing blog or site), add `author.yaml` a
 
 ## 3. Fill in author.yaml together
 
-Ask for each value and write it in: byline name and uppercase share-card byline; Substack publication name and URL (custom domain if they have one); their topics (2 to 5 pillar names, each a short phrase, plus a one-line summary each); X handle; LinkedIn profile URL; brand colors and fonts (offer the starter's defaults, or read them from a brand kit they point you to); voice rules (ask how they like to write and what they never want to see); whether new essays should email subscribers. Leave no CHANGE ME behind.
+Ask for each value and write it in: byline name and uppercase share-card byline; Substack publication name and URL (custom domain if they have one); their topics (2 to 5 pillar names, each a short phrase, plus a one-line summary each); X handle; LinkedIn profile URL; whether new essays should email subscribers. Leave no CHANGE ME behind.
+
+Then the brand: if `<brand_kit>/BRAND.md` still says "Not written yet", run the `brand-kit` skill now (it imports an existing kit or interviews them, and fills in topics, voice rules and colors). Don't ask for topics, voice or colors separately when brand-kit will cover them.
 
 Then put their pillar names into `templates/new-article.md`, replacing the `PILLARS` array, and commit.
 
@@ -40,7 +42,7 @@ Have them open the content folder (`content_dir`) in Obsidian as a vault ("Open 
 
 ## 6. Their ChatGPT image project
 
-In ChatGPT (built-in browser): create a project named for their publication (or use one they have). If they have a brand kit in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, write image rules from author.yaml: their publication and topics; editorial illustrations and concept diagrams only; their palette with hex codes; one idea per image, generous whitespace, flat shapes, no gradients, glows or AI clichés; no text or numbers in the image; never invented data; 1536 x 1024 default; the image should stop someone mid-scroll while looking like the work of a thoughtful expert, not a marketing team. Save, then put the project name and URL in author.yaml.
+In ChatGPT (built-in browser): create a project named for their publication (or use one they have). If their brand kit is in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, paste `<brand_kit>/chatgpt-instructions.md` and save. Then put the project name and URL in author.yaml.
 
 ## 7. Schedule the hourly check
 

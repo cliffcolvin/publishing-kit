@@ -20,7 +20,17 @@ if (!authorPath || !artPath || !title || !outDir || !slug) {
 }
 const subtitle = opt('subtitle') || ''
 const cfg = YAML.parse(fs.readFileSync(authorPath, 'utf8'))
-const b = cfg.brand || {}
+// Brand tokens come from the brand kit (author.yaml brand_kit -> <dir>/brand.yaml); author.yaml's own
+// `brand:` block overrides individual values.
+let kit = {}
+const kitPath = path.join(path.dirname(authorPath), cfg.brand_kit || 'brand', 'brand.yaml')
+if (fs.existsSync(kitPath)) kit = YAML.parse(fs.readFileSync(kitPath, 'utf8')) || {}
+const kc = kit.colors || {}, kf = kit.fonts || {}, ks = kit.share_card || {}
+const b = {
+  background: kc.background, ink: kc.ink, accent: kc.accent, secondary: kc.secondary, rule: kc.rule,
+  heading_font: kf.heading, ui_font: kf.ui,
+  ...Object.fromEntries(Object.entries(cfg.brand || {}).filter(([, v]) => v)),
+}
 // The renderer (resvg) stops at the first generic family and does not accept quoted names, so a
 // missing font silently becomes monospace. Build an unquoted list of real families, add fallbacks
 // found on macOS, Windows and Linux, and put the generic family last.
@@ -37,8 +47,8 @@ const C = {
   heading: fontList(b.heading_font || 'Lora, Georgia', ['Georgia', 'Noto Serif', 'Liberation Serif', 'Times New Roman'], 'serif'),
   ui: fontList(b.ui_font || 'Inter', ['Helvetica Neue', 'Helvetica', 'Arial', 'Noto Sans', 'Liberation Sans'], 'sans-serif'),
 }
-const kicker = (cfg.publication?.name || '').toUpperCase()
-const byline = cfg.author?.share_card_byline || (cfg.author?.name || '').toUpperCase()
+const kicker = ks.kicker || (cfg.publication?.name || '').toUpperCase()
+const byline = ks.byline || cfg.author?.share_card_byline || (cfg.author?.name || '').toUpperCase()
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const ext = path.extname(artPath).toLowerCase()
 const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png'

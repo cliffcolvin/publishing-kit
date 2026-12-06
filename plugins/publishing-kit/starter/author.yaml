@@ -29,18 +29,18 @@ images:
   chatgpt_project_url: ""        # optional, https://chatgpt.com/g/.../project
   brand_folder: ""               # optional, Google Drive folder with your brand kit
 
-brand:
-  # Used for share-image titles and as the palette given to ChatGPT.
-  background: "#FAF7F1"
-  ink: "#111C2F"
-  accent: "#008B7C"
-  secondary: "#536375"
-  rule: "#D7DDD9"
-  heading_font: "Georgia, serif"
-  ui_font: "Inter, Helvetica, Arial, sans-serif"
+# Brand kit folder (relative to this file): BRAND.md, brand.yaml, chatgpt-instructions.md, logos/.
+# The brand-kit skill creates or imports it.
+brand_kit: "brand"
+
+# Optional quick overrides of brand/brand.yaml colors and fonts, e.g. for testing:
+# brand:
+#   accent: "#008B7C"
+#   heading_font: "Lora, Georgia"
 
 voice:
-  # House rules the skills apply when checking drafts and writing social posts.
+  # The most important voice rules from brand/BRAND.md, applied when checking drafts and
+  # writing social posts. The brand-kit skill fills these in.
   rules:
     - "Open with a story or observation, not a thesis."
     - "Close by inviting replies, not challenging the reader."

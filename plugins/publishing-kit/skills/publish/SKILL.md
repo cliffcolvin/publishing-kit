@@ -9,7 +9,7 @@ Substack has **no publishing API and no MCP**. Claude publishes through the Subs
 
 ## 0. Load the author's settings
 
-Find the content repo (the working directory or the repo the author names) and read `author.yaml`. Everything below uses it: `content_dir`, `publication.url`, `pillars`, `voice.rules`, `voice.banned_punctuation`, `distribution.email_new_essays`, `after_publish_notes`. If it still says CHANGE ME, run the `setup` skill first. The plugin's scripts are in `<this skill's base directory>/../../scripts`; run `npm install` there once if `node_modules` is missing.
+Find the content repo (the working directory or the repo the author names) and read `author.yaml`. Also read `<brand_kit>/BRAND.md` (Voice section) for the full voice guide. Everything below uses them: `content_dir`, `publication.url`, `pillars`, `voice.rules`, `voice.banned_punctuation`, `distribution.email_new_essays`, `after_publish_notes`. If it still says CHANGE ME, run the `setup` skill first. The plugin's scripts are in `<this skill's base directory>/../../scripts`; run `npm install` there once if `node_modules` is missing.
 
 ## 1. Pre-flight the draft (report every problem before changing anything)
 

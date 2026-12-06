@@ -33,11 +33,12 @@ In Claude, open `/plugin` → Marketplaces → publishing-kit and turn on auto-u
 Start a new Claude session and say "set up the publishing kit". It will:
 
 1. Create your private writing repo (default `~/writing`, on GitHub as `<you>/writing`) from the starter.
-2. Fill in `author.yaml` with you: byline, Substack URL, your topics, X handle, LinkedIn profile, brand colors and fonts, voice rules.
-3. Have you open the repo in Obsidian and install the **Templater** plugin (Settings → Community plugins → Browse → Templater), then test that new drafts get their frontmatter.
-4. Connect the **X** connector in Claude (Settings → Connectors) and have you sign in to **Substack**, **LinkedIn** and **ChatGPT** in Claude's built-in browser. You type your own passwords; Claude never does.
-5. Build your **ChatGPT image project**: your brand folder as a source and image rules as instructions.
-6. Schedule the **hourly check** in Claude Desktop.
+2. Fill in `author.yaml` with you: byline, Substack URL, X handle, LinkedIn profile.
+3. Build your **brand kit** in `brand/`: it imports one you already have (a Drive folder, PDF or website) or interviews you about your audience, topics, voice and visual taste, then proposes a few palettes and type pairings to pick from.
+4. Have you open the repo in Obsidian and install the **Templater** plugin (Settings → Community plugins → Browse → Templater), then test that new drafts get their frontmatter.
+5. Connect the **X** connector in Claude (Settings → Connectors) and have you sign in to **Substack**, **LinkedIn** and **ChatGPT** in Claude's built-in browser. You type your own passwords; Claude never does.
+6. Build your **ChatGPT image project**: your brand kit's instructions pasted in, and your brand folder as a source if it's in Drive.
+7. Schedule the **hourly check** in Claude Desktop.
 
 ## 4. Writing and publishing
 

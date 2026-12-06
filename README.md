@@ -13,6 +13,7 @@ A private Claude plugin for writing in Obsidian, publishing to Substack, and sha
 | Skill | What it does |
 |---|---|
 | `setup` | Walks a new author through everything below and creates their content repo |
+| `brand-kit` | Imports an existing brand kit or builds one from an interview: `brand/BRAND.md`, `brand.yaml`, ChatGPT image instructions, logos |
 | `check-ready` | The hourly job: prepare ready drafts and ask for approval |
 | `publish` | Pre-flight, Substack publishing, recording the URL; also backdating and editing published posts |
 | `social-image` | Image in ChatGPT, then title composed in code (share 1200 x 627, cover 1536 x 1024, optional portrait) |
@@ -44,7 +45,7 @@ The full walkthrough is in [docs/SETUP.md](plugins/publishing-kit/docs/SETUP.md)
 .claude-plugin/marketplace.json     marketplace (this repo)
 plugins/publishing-kit/
   .claude-plugin/plugin.json
-  skills/                           setup, check-ready, publish, social-image, distribute
+  skills/                           setup, brand-kit, check-ready, publish, social-image, distribute
   scripts/                          render-html.mjs, compose-share.mjs (npm install once)
   starter/                          copied into each author's new content repo
   docs/SETUP.md                     human setup guide
