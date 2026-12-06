@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up the publishing kit for a new author, or repair an existing setup. Creates their private content repo from the plugin's starter, fills in author.yaml with them, configures Obsidian and Templater, gets them signed in to Substack, LinkedIn and ChatGPT in the built-in browser, connects X, sets up where images come from (a ChatGPT project, ChatGPT Free, or the plugin's own art), and schedules the hourly check. Use when someone says "set up publishing", "set up the publishing kit", or when another publishing-kit skill finds author.yaml missing or still saying CHANGE ME.
+description: Set up the publishing kit for a new author, or repair an existing setup. Creates their private content repo from the plugin's starter, fills in author.yaml with them, configures Obsidian and Templater, sets up the publishing browser (Claude in Chrome recommended, so image uploads never open a file picker) and gets them signed in to Substack, LinkedIn, X and ChatGPT there, sets up where images come from (a ChatGPT project, ChatGPT Free, or the plugin's own art), and schedules the hourly check. Use when someone says "set up publishing", "set up the publishing kit", or when another publishing-kit skill finds author.yaml missing or still saying CHANGE ME.
 ---
 
 # Set up the publishing kit
@@ -43,24 +43,28 @@ Do this for them; only the final trust click is theirs.
 4. **Their one toggle:** since Templater 2.27, "Trigger Templater on new file creation" is a per-computer security setting stored by Obsidian, not in the vault, so no file can turn it on. Have them open **Settings → Templater**, turn on **Trigger Templater on new file creation** (accept the warning), and confirm the mode is **Folder templates** with `articles/drafts` → `templates/new-article.md`.
 5. **Test:** they create a new note (Ctrl/Cmd+N). Templater asks for the title, subtitle and topic and renames the file to the slug. Delete the test note. If no prompts appear, the trigger toggle from step 4 is usually the cause.
 
-## 5. Accounts in Claude
+## 5. Browser and accounts
 
-- **X:** in Claude, add the X connector from the connector directory (Settings → Connectors) and sign in, then check it by reading their own profile. If that fails with `client-not-enrolled` or "Client Forbidden" (the connector lacks X API access), that's fine: posting falls back to x.com in the built-in browser, so make sure they're signed in there.
-- **Substack, LinkedIn, X, ChatGPT** (ChatGPT only if they use it): open each in the built-in browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://x.com/home`, `https://chatgpt.com/`. Confirm each loads signed in.
+**Pick the publishing browser** (`browser:` in author.yaml; rules in `<this skill's base directory>/../../docs/BROWSER.md`). Recommend `chrome`: install the Claude in Chrome extension from the Chrome Web Store, sign in to it with their Claude account, and check with `list_connected_browsers`. Explain why: uploading images from Chrome never opens their computer's file picker, so the hourly check can publish with images while they're away. If they don't want Chrome, set `built-in` and tell them each image upload will open a file picker for them, and the hourly check will skip uploads.
+
+Also make sure the scheduled task (step 7) runs **in the content repo folder**: Chrome uploads only files the session may read.
+
+- **X:** in Claude, add the X connector from the connector directory (Settings → Connectors) and sign in, then check it by reading their own profile. If that fails with `client-not-enrolled` or "Client Forbidden" (the connector lacks X API access), that's fine: posting falls back to x.com in the publishing browser, so make sure they're signed in there.
+- **Substack, LinkedIn, X, ChatGPT** (ChatGPT only if they use it): open each in the publishing browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://x.com/home`, `https://chatgpt.com/`. Confirm each loads signed in.
 
 ## 6. Where their images come from
 
 Ask whether they use ChatGPT, and on which plan. Then set `images.source` in author.yaml:
 
-- **A paid plan with Projects** → `chatgpt-project`. In ChatGPT (built-in browser): create a project named for their publication (or use one they have). If their brand kit is in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, paste `<brand_kit>/chatgpt-instructions.md` and save. Put the project name and URL in author.yaml.
+- **A paid plan with Projects** → `chatgpt-project`. In ChatGPT (publishing browser): create a project named for their publication (or use one they have). If their brand kit is in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, paste `<brand_kit>/chatgpt-instructions.md` and save. Put the project name and URL in author.yaml.
 - **ChatGPT Free, or no Projects in their plan** → `chatgpt-chat`. Nothing to create: each image starts a new chat with the brand instructions pasted in. Tell them free accounts get only a few images a day, and that when the limit is hit the plugin uses its own on-brand art instead.
 - **No ChatGPT, or they'd rather not** → `generated`. The plugin draws simple abstract art in their brand colors. They can switch later by changing the line.
 
-For either ChatGPT option, make sure they're signed in at `https://chatgpt.com/` in the built-in browser (step 5).
+For either ChatGPT option, make sure they're signed in at `https://chatgpt.com/` in the publishing browser (step 5).
 
 ## 7. Schedule the hourly check
 
-Create a local scheduled task in Claude Desktop that runs every hour in their content repo with the prompt: "Use the publishing-kit check-ready skill for my content repo at <absolute path>." (also set the task's working folder to that path when the app allows it) Use the scheduled-tasks tool if it's available in the session; otherwise walk them through Claude Desktop's schedule settings. Explain that it runs only while Claude Desktop is open and the computer is awake, and that it prepares and asks; it never publishes on its own.
+Create a local scheduled task in Claude Desktop that runs every hour in their content repo with the prompt: "Use the publishing-kit check-ready skill for my content repo at <absolute path>." (also set the task's working folder to that path when the app allows it) Use the scheduled-tasks tool if it's available in the session; otherwise walk them through Claude Desktop's schedule settings. Explain that it runs only while Claude Desktop is open and the computer is awake, and that it publishes every draft marked `status: ready` (skipping files saved in the last 10 minutes) and notifies them with the links, unless they set `distribution.confirm_before_publishing: true`, in which case it prepares and asks.
 
 ## 8. Optional extras
 

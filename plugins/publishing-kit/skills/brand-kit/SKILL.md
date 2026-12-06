@@ -104,4 +104,4 @@ Nothing is written to `brand/` until they accept. Keep each round's JSON and HTM
 
 ## Connect it to ChatGPT
 
-Only with `images.source: chatgpt-project`. (`chatgpt-chat` pastes `chatgpt-instructions.md` into each new chat, and `generated` doesn't use ChatGPT.) In ChatGPT (built-in browser, author signed in), open their image project, paste `chatgpt-instructions.md` into Project settings → Instructions and save. If the kit is also in a Google Drive folder, add that folder as a project source. Record the project name and URL in `author.yaml` under `images`.
+Only with `images.source: chatgpt-project`. (`chatgpt-chat` pastes `chatgpt-instructions.md` into each new chat, and `generated` doesn't use ChatGPT.) In ChatGPT (publishing browser, author signed in), open their image project, paste `chatgpt-instructions.md` into Project settings → Instructions and save. If the kit is also in a Google Drive folder, add that folder as a project source. Record the project name and URL in `author.yaml` under `images`.

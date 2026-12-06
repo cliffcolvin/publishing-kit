@@ -20,6 +20,10 @@ pillars:
   - name: "CHANGE ME"
     summary: "One line on what this topic covers."
 
+# Where Claude publishes: "chrome" (Claude in Chrome, recommended: image uploads never open your
+# computer's file picker) or "built-in" (Claude Desktop's own browser: each upload opens a picker).
+browser: "chrome"
+
 social:
   x_handle: "@CHANGE_ME"
   x_method: "connector"          # "connector" (X connector in Claude) or "browser" (x.com in the built-in browser)

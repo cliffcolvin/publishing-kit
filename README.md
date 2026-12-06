@@ -9,13 +9,14 @@ The shared skills live in this repo and update for everyone. Your blog posts, br
 1. **Write** a draft in Obsidian. New notes get their frontmatter (title, subtitle, topic, slug, date) automatically from the Templater plugin.
 2. **Mark it ready** by changing `status: draft` to `status: ready`. That frontmatter line is the switch; a draft still saying `draft` is never prepared or published.
 3. **Say "publish".** That's your approval. Claude pre-flights the draft against your voice rules, converts it for Substack, makes the image (in ChatGPT, or with the plugin's own art), adds two subscribe buttons, publishes to Substack, then posts to X and LinkedIn (image in the post, link in the first comment), all in one run. It reports the links at the end and records them in your repo.
-4. **Or let the hourly check find it.** Because nobody asked, the hourly check only prepares the blog post and the social posts, then asks you. A `status: ready` line on its own is never approval.
+4. **Or let the hourly check do it.** You scheduled it, so it publishes every draft marked `status: ready` the same way (skipping any file saved in the last 10 minutes, in case you're still editing) and notifies you with the links.
 
 Prefer to review every post first? Set `distribution.confirm_before_publishing: true` in `author.yaml`.
 
 ## Before you start
 
-- **Claude Desktop** (the Code tab, or Claude Code in a terminal).
+- **Claude Desktop** on a paid Claude plan (the Code tab, or Claude Code in a terminal).
+- **Google Chrome with the Claude in Chrome extension** (recommended). Claude publishes from your Chrome, which lets it upload images without opening your computer's file picker. Without it, Claude uses its built-in browser and you pick each image file yourself.
 - **Git**, **Node 20 or newer**, and the **GitHub CLI** (`gh`), used to create your private content repo.
 - **Obsidian** from https://obsidian.md.
 - Accounts you'll sign in to: **Substack**, **LinkedIn**, **X**, and optionally **ChatGPT**. Any plan works, including Free; see [Images](#images).
@@ -60,7 +61,7 @@ What it does:
 2. **Fills in `author.yaml`** with you: byline, Substack publication name and URL, X handle, LinkedIn profile, whether new blog posts email your subscribers.
 3. **Builds your brand kit** in `brand/` (see below).
 4. **Sets up Obsidian** with you (see below).
-5. **Gets your accounts signed in** inside Claude's built-in browser: Substack, LinkedIn, X and ChatGPT. You type your own passwords; Claude never does.
+5. **Sets up the browser and your sign-ins:** Chrome with the Claude extension (or Claude's built-in browser), signed in to Substack, LinkedIn, X and ChatGPT. You type your own passwords; Claude never does.
 6. **Sets up your images:** a ChatGPT project with your brand rules if your plan has Projects, a plain ChatGPT chat on ChatGPT Free, or the plugin's own art if you don't use ChatGPT.
 7. **Schedules the hourly check** in Claude Desktop.
 
@@ -110,9 +111,10 @@ To add the frontmatter to an existing note by hand, use Obsidian's **Insert temp
 
 ## 5. Accounts
 
-- **Substack, LinkedIn, and ChatGPT if you use it:** sign in once in Claude's built-in browser (setup opens each page for you). Claude publishes through those sessions, so stay signed in.
+- **Browser:** `browser: chrome` (default) publishes from your Chrome through the Claude in Chrome extension; image uploads go straight into each site with no file picker. `browser: built-in` uses Claude Desktop's own browser, where every image upload opens a file picker for you, so the hourly check skips uploads it can't do alone.
+- **Substack, LinkedIn, and ChatGPT if you use it:** sign in once in that browser (setup opens each page for you). Claude publishes through those sessions, so stay signed in.
 - **X:** two ways, chosen with `social.x_method` in `author.yaml`:
-  - `browser`: Claude posts through x.com in the built-in browser where you're signed in. Free, and works right away. Recommended to start.
+  - `browser`: Claude posts through x.com in your publishing browser where you're signed in. Free, and works right away. Recommended to start.
   - `connector`: Claude posts through the X connector in Claude (Settings → Connectors). This needs your own X developer app. X's API is pay-per-use: create an app at the X developer console with **OAuth 2.0**, type **Native App**, read and write permission, the callback URLs `https://claude.ai/api/mcp/auth_callback` and `https://claude.com/api/mcp/auth_callback`, and move it to the **Pay-per-use** package in **Production** with credits added. Then put the app's OAuth 2.0 Client ID (the long string from Keys and tokens) in the connector's settings. If the connector returns `client-not-enrolled`, the app isn't in a paid production package yet; use `browser` meanwhile.
 
 ## Images
@@ -135,13 +137,13 @@ If ChatGPT hits its image limit or isn't signed in, Claude uses the plugin's own
 2. Write. Open with a story or observation; your brand kit's voice rules apply.
 3. When it's done, change `status: draft` to `status: ready`. Leave it at `draft` while you're still editing.
 4. Say **"publish"** (or "publish <blog post>") and Claude publishes it to Substack, X and LinkedIn in one run. Wording suggestions from the pre-flight come in the final report; Claude publishes your text as written.
-5. Or wait: within the hour Claude prepares it and sends a notification. Reply **yes**, ask for changes, or say **not yet**.
+5. Or do nothing: within the hour the scheduled check publishes it and sends you a notification with the links. Only mark a draft `ready` when you mean it.
 
 Claude locks the exact version it starts from and checks again right before clicking Publish in Substack; if the file changed in between, even by one character, it stops and asks.
 
 **Subscribe buttons:** every blog post gets two Substack subscribe buttons, one after the opening and one at the end. Turn them off with `distribution.subscribe_buttons: false`, or use `subscribe_button_style: caption` for the version with a line of text.
 
-**Images in the blog post:** paste or drag them into the note in Obsidian as usual; they're saved in `assets/`. Substack can't read files from your computer, so for now Claude puts a marked placeholder where each image goes and asks you to insert the image in the Substack editor before you approve. Images that are already web links (`https://…`) go through as they are.
+**Images in the blog post:** paste or drag them into the note in Obsidian as usual; they're saved in `assets/`. Claude uploads each one into the Substack editor where it belongs (from Chrome, without a file picker). If an upload fails, it stops before publishing and asks you to insert that image. Images that are already web links (`https://…`) go through as they are.
 
 After publishing, the blog post moves to `articles/published/` with its Substack URL, publish date and social post URLs in its frontmatter.
 
@@ -154,16 +156,17 @@ Other things you can ask for:
 
 ## The hourly check
 
-Setup creates a scheduled task in Claude Desktop that runs every hour. It looks for drafts marked ready, prepares them, and asks you. It **never publishes or posts by itself**.
+Setup creates a scheduled task in Claude Desktop that runs every hour. It publishes drafts marked `status: ready` to Substack, X and LinkedIn and notifies you with the links. With `distribution.confirm_before_publishing: true` it prepares them and asks you instead.
 
 - It runs only while Claude Desktop is open and your computer is awake. A missed run catches up once when the computer wakes.
 - If a sign-in has expired, it skips that part and tells you.
-- Check its permission mode under **Scheduled** in Claude Desktop's sidebar. If it was saved in Bypass permissions mode, change it to a mode that asks before using tools.
+- It runs while you're away, so its permission mode (under **Scheduled** in Claude Desktop's sidebar) decides whether it can finish. In a mode that asks before using tools, each run waits for your clicks. Pick the mode you're comfortable leaving unattended.
 
 ## author.yaml reference
 
 | Key | Meaning |
 |---|---|
+| `browser` | `chrome` (recommended) or `built-in`: where Claude publishes |
 | `content_dir` | Folder holding `articles/`, `assets/`, `templates/` (the Obsidian vault), relative to `author.yaml` |
 | `author.name`, `author.share_card_byline` | Your byline, and the uppercase version on share images |
 | `publication.name`, `publication.url` | Your Substack publication and its URL (custom domain if you have one) |
@@ -189,7 +192,7 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 
 ## Platform terms and your accounts
 
-This plugin works by having Claude use Substack, LinkedIn, X and ChatGPT in a browser where you're signed in, the way you would. Nothing goes out unless you asked for it (a scheduled run only prepares and asks), and Claude never types your passwords. Even so, you're responsible for how your accounts are used. Read each platform's terms before you start: some, LinkedIn and X among them, restrict automated posting. If a platform's terms don't allow it, write the posts with Claude and post them yourself.
+This plugin works by having Claude use Substack, LinkedIn, X and ChatGPT in a browser where you're signed in, the way you would. Nothing goes out unless you asked for it, by saying "publish" or by marking a draft ready while the hourly check you scheduled is on, and Claude never types your passwords. Even so, you're responsible for how your accounts are used. Read each platform's terms before you start: some, LinkedIn and X among them, restrict automated posting. If a platform's terms don't allow it, write the posts with Claude and post them yourself.
 
 The Substack, LinkedIn and X steps depend on how those sites look and work today. When a site changes, a step can break until the plugin is updated. Please open an issue when that happens.
 
