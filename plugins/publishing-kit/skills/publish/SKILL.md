@@ -15,7 +15,7 @@ Substack has **no publishing API and no MCP**. Claude publishes through the Subs
 
 In `<content_dir>/articles/drafts/`, take the file the author named, or every file with `status: ready`.
 
-**Lock the version first.** Run `node <scripts>/draft-lock.mjs check <file>`. If it reports uncommitted edits, the author may be mid-edit: show them `git diff --stat` for the file and ask whether to publish the text as it is now. Only on their yes, commit it (`Ready: <title>`, setting `status: ready` if needed). Then run `draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Everything below works from that locked version, and pre-flight fixes to the draft are committed before locking, never after. If check-ready already prepared this essay, use its lock.
+**Lock the version first.** The frontmatter is the switch: run `node <scripts>/draft-lock.mjs check <file>`; a file the author named that isn't `status: ready` gets asked about, never silently changed. Make any pre-flight fixes the author agrees to, then run `draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Everything below works from that locked version; never write to the draft after locking until step 5. If check-ready already prepared this essay and its lock still verifies, use it.
 
 - Frontmatter: `title`, `subtitle`, `slug` (kebab-case), and `pillar` exactly one of the `pillars[].name` values.
 - Voice: apply `voice.rules`; remove anything in `voice.banned_punctuation` (replace by function: comma, colon, parenthesis or a new sentence). Use the `write-plain-english` skill if it is installed.

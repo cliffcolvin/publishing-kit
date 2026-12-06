@@ -7,7 +7,7 @@ The shared skills live in this repo and update for everyone. Your essays, brand 
 ## How it works
 
 1. **Write** a draft in Obsidian. New notes get their frontmatter (title, subtitle, topic, slug, date) automatically from the Templater plugin.
-2. **Mark it ready** by changing `status: draft` to `status: ready` and committing. Claude only picks up the committed version, so a draft you're still editing is never prepared or published.
+2. **Mark it ready** by changing `status: draft` to `status: ready`. That frontmatter line is the switch; a draft still saying `draft` is never prepared or published.
 3. **Claude prepares it**, either on its hourly check or when you say "publish". It pre-flights the draft against your voice rules, converts it for Substack, makes the image in your ChatGPT project, adds your title to it, and drafts the X post, the LinkedIn post and the LinkedIn first comment.
 4. **You approve.** Claude shows you everything and asks. A `status: ready` line is never treated as approval; only your yes in chat is.
 5. **Claude publishes:** to Substack (through the Substack editor in Claude's built-in browser), then to X, then to LinkedIn, with the image in the post and the essay link in the first comment. It records the URLs back in your repo.
@@ -119,7 +119,7 @@ To add the frontmatter to an existing note by hand, use Obsidian's **Insert temp
 
 1. In Obsidian, create a new note and answer the prompts.
 2. Write. Open with a story or observation; your brand kit's voice rules apply.
-3. When it's done, change `status: draft` to `status: ready` and **commit**. The commit is what marks this version as finished: Claude ignores a ready file with uncommitted edits, because Obsidian saves as you type and the file may be mid-edit. If you say "publish" with uncommitted edits, Claude shows you what changed and asks before committing them.
+3. When it's done, change `status: draft` to `status: ready`. Leave it at `draft` while you're still editing.
 4. Within the hour, Claude prepares it and sends a notification. Or say **"publish"** to do it now.
 5. Review the Substack version, the image and the social posts. Reply **yes**, ask for changes, or say **not yet**.
 
