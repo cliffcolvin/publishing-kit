@@ -21,7 +21,8 @@ pillars:
     summary: "One line on what this topic covers."
 
 social:
-  x_handle: "@CHANGE_ME"         # posting uses the X connector in Claude
+  x_handle: "@CHANGE_ME"
+  x_method: "connector"          # "connector" (X connector in Claude) or "browser" (x.com in the built-in browser)
   linkedin_profile: "https://www.linkedin.com/in/CHANGE-ME"
 
 images:
