@@ -11,9 +11,9 @@
 //   "directions": [
 //     { "id": "A", "name": "Quiet Ledger", "why": "Why this fits them, in one or two sentences.",
 //       "signals": "What these colors say to a reader.",
-//       "colors": { "background": "#FAF7F1", "ink": "#111C2F", "accent": "#008B7C", "interactive": "#00796B",
-//                   "secondary": "#536375", "rule": "#D7DDD9", "surface": "#F0EDE5" },
-//       "fonts": { "heading": "Lora", "body": "Lora", "ui": "Inter" },
+//       "colors": { "background": "#FAFAF9", "ink": "#1F2328", "accent": "#2F5D8A", "interactive": "#2F5D8A",
+//                   "secondary": "#57606A", "rule": "#D8DEE4", "surface": "#F3F4F6" },
+//       "fonts": { "heading": "Source Serif 4", "body": "Source Serif 4", "ui": "Inter" },
 //       "imagery": "One line on the image style." }
 //   ]
 // }

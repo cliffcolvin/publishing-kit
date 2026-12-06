@@ -6,8 +6,8 @@
 content_dir: "."
 
 author:
-  name: "CHANGE ME"              # how your byline reads, e.g. "Cliff Colvin"
-  share_card_byline: "CHANGE ME" # uppercase byline on share images, e.g. "CLIFFORD COLVIN"
+  name: "CHANGE ME"              # how your byline reads, e.g. "Jane Doe"
+  share_card_byline: "CHANGE ME" # uppercase byline on share images, e.g. "JANE DOE"
 
 publication:
   name: "CHANGE ME"              # your Substack publication name
@@ -26,7 +26,13 @@ social:
   linkedin_profile: "https://www.linkedin.com/in/CHANGE-ME"
 
 images:
-  chatgpt_project: "CHANGE ME"   # name of your ChatGPT project for on-brand images
+  # Where the art for each blog post's image comes from:
+  #   "chatgpt-project"  a ChatGPT project with your brand instructions (needs a plan with Projects)
+  #   "chatgpt-chat"     a new ChatGPT chat each time, brand instructions pasted in (works on ChatGPT Free)
+  #   "generated"        no ChatGPT: simple abstract art in your brand colors, drawn by the plugin
+  # If ChatGPT is unavailable or its image limit is reached, the plugin falls back to "generated".
+  source: "chatgpt-project"
+  chatgpt_project: ""            # name of your ChatGPT project (chatgpt-project only)
   chatgpt_project_url: ""        # optional, https://chatgpt.com/g/.../project
   brand_folder: ""               # optional, Google Drive folder with your brand kit
 
@@ -36,8 +42,8 @@ brand_kit: "brand"
 
 # Optional quick overrides of brand/brand.yaml colors and fonts, e.g. for testing:
 # brand:
-#   accent: "#008B7C"
-#   heading_font: "Lora, Georgia"
+#   accent: "#2F5D8A"
+#   heading_font: "Source Serif 4, Georgia"
 
 voice:
   # The most important voice rules from brand/BRAND.md, applied when checking drafts and

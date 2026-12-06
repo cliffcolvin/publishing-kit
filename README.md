@@ -1,6 +1,6 @@
 # Publishing kit
 
-A private Claude plugin for writers who publish on Substack and share on X and LinkedIn. You write in Obsidian; Claude checks the draft, makes an on-brand image with your ChatGPT account, publishes to Substack, and posts to X and LinkedIn. Nothing goes public until you say yes.
+A Claude plugin for writers who publish on Substack and share on X and LinkedIn. You write in Obsidian; Claude checks the draft, makes an on-brand image (with ChatGPT, free or paid, or without it), publishes to Substack, and posts to X and LinkedIn. Nothing goes public until you say yes.
 
 The shared skills live in this repo and update for everyone. Your blog posts, brand kit and settings live in **your own private content repo**, which the plugin's setup creates for you.
 
@@ -8,21 +8,20 @@ The shared skills live in this repo and update for everyone. Your blog posts, br
 
 1. **Write** a draft in Obsidian. New notes get their frontmatter (title, subtitle, topic, slug, date) automatically from the Templater plugin.
 2. **Mark it ready** by changing `status: draft` to `status: ready`. That frontmatter line is the switch; a draft still saying `draft` is never prepared or published.
-3. **Claude prepares it**, either on its hourly check or when you say "publish". It pre-flights the draft against your voice rules, converts it for Substack, makes the image in your ChatGPT project, adds your title to it, and drafts the X post, the LinkedIn post and the LinkedIn first comment.
+3. **Claude prepares it**, either on its hourly check or when you say "publish". It pre-flights the draft against your voice rules, converts it for Substack, makes the image (in ChatGPT, or with the plugin's own art), adds your title to it, and drafts the X post, the LinkedIn post and the LinkedIn first comment.
 4. **You approve.** Claude shows you everything and asks. A `status: ready` line is never treated as approval; only your yes in chat is.
 5. **Claude publishes:** to Substack (through the Substack editor in Claude's built-in browser), then to X, then to LinkedIn, with the image in the post and the blog post link in the first comment. It records the URLs back in your repo.
 
 ## Before you start
 
-- **Access to this repo.** Ask Cliff to add your GitHub account.
 - **Claude Desktop** (the Code tab, or Claude Code in a terminal).
-- **Git**, **Node 20 or newer**, and the **GitHub CLI** (`gh`).
+- **Git**, **Node 20 or newer**, and the **GitHub CLI** (`gh`), used to create your private content repo.
 - **Obsidian** from https://obsidian.md.
-- Accounts you'll sign in to: **Substack**, **LinkedIn**, **X**, and **ChatGPT** (a paid plan with image generation).
+- Accounts you'll sign in to: **Substack**, **LinkedIn**, **X**, and optionally **ChatGPT**. Any plan works, including Free; see [Images](#images).
 
 ## 1. Install the plugin
 
-Sign the GitHub CLI in and let Git use it. These open a browser to sign in; you only do this once per computer.
+Sign the GitHub CLI in and let Git use it, so setup can create and push your content repo. These open a browser to sign in; you only do this once per computer.
 
 ```bash
 gh auth login
@@ -61,7 +60,7 @@ What it does:
 3. **Builds your brand kit** in `brand/` (see below).
 4. **Sets up Obsidian** with you (see below).
 5. **Gets your accounts signed in** inside Claude's built-in browser: Substack, LinkedIn, X and ChatGPT. You type your own passwords; Claude never does.
-6. **Creates your ChatGPT image project** with your brand rules as its instructions.
+6. **Sets up your images:** a ChatGPT project with your brand rules if your plan has Projects, a plain ChatGPT chat on ChatGPT Free, or the plugin's own art if you don't use ChatGPT.
 7. **Schedules the hourly check** in Claude Desktop.
 
 Setup also records where your content repo lives in `~/.config/publishing-kit/config.yaml` (`content_repo: /path/to/repo`), so "publish" works from a Claude session started in any folder.
@@ -74,7 +73,7 @@ Every skill reads your brand kit, the `brand/` folder in your content repo:
 |---|---|
 | `BRAND.md` | Your guide: positioning, audience, topics, voice (with dos and don'ts), palette, typography, image rules, platform notes |
 | `brand.yaml` | Colors and fonts the image composer uses, plus the kicker and byline on share images |
-| `chatgpt-instructions.md` | The instructions pasted into your ChatGPT image project |
+| `chatgpt-instructions.md` | The brand instructions given to ChatGPT when it makes images |
 | `logos/`, `examples/` | Your logos, and example images used as style references |
 | `preview.html` | The direction you accepted, kept as a record |
 
@@ -110,10 +109,22 @@ To add the frontmatter to an existing note by hand, use Obsidian's **Insert temp
 
 ## 5. Accounts
 
-- **Substack, LinkedIn, ChatGPT:** sign in once in Claude's built-in browser (setup opens each page for you). Claude publishes through those sessions, so stay signed in.
+- **Substack, LinkedIn, and ChatGPT if you use it:** sign in once in Claude's built-in browser (setup opens each page for you). Claude publishes through those sessions, so stay signed in.
 - **X:** two ways, chosen with `social.x_method` in `author.yaml`:
   - `browser`: Claude posts through x.com in the built-in browser where you're signed in. Free, and works right away. Recommended to start.
   - `connector`: Claude posts through the X connector in Claude (Settings → Connectors). This needs your own X developer app. X's API is pay-per-use: create an app at the X developer console with **OAuth 2.0**, type **Native App**, read and write permission, the callback URLs `https://claude.ai/api/mcp/auth_callback` and `https://claude.com/api/mcp/auth_callback`, and move it to the **Pay-per-use** package in **Production** with credits added. Then put the app's OAuth 2.0 Client ID (the long string from Keys and tokens) in the connector's settings. If the connector returns `client-not-enrolled`, the app isn't in a paid production package yet; use `browser` meanwhile.
+
+## Images
+
+Every blog post gets one image: in the LinkedIn post, on X, and as the Substack cover. Claude always sets the title and byline on it in code, in your brand fonts, so the text is never garbled. The art behind it comes from one of three places, set by `images.source` in `author.yaml` (setup asks you):
+
+| Setting | You need | What happens |
+|---|---|---|
+| `chatgpt-project` | A ChatGPT plan with Projects | Claude makes the art in your ChatGPT project, which holds your brand rules, and offers a few variations. |
+| `chatgpt-chat` | ChatGPT Free (or any plan) | Claude starts a new ChatGPT chat, pastes your brand rules in, and asks for one image. Free accounts get only a few images a day. |
+| `generated` | Nothing | The plugin draws simple abstract art in your brand colors, different for each blog post. |
+
+If ChatGPT hits its image limit or isn't signed in, Claude uses the plugin's own art for that blog post and tells you, rather than waiting. You can always ask for a ChatGPT image later.
 
 ## 6. Writing and publishing
 
@@ -153,6 +164,7 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 | `publication.name`, `publication.url` | Your Substack publication and its URL (custom domain if you have one) |
 | `pillars` | Your topics. Each draft's `pillar` must be one of these names; it's also the Substack tag |
 | `social.x_handle`, `social.x_method`, `social.linkedin_profile` | Your accounts, and how Claude posts to X (`browser` or `connector`) |
+| `images.source` | Where image art comes from: `chatgpt-project`, `chatgpt-chat` (ChatGPT Free) or `generated` (no ChatGPT) |
 | `images.chatgpt_project`, `images.chatgpt_project_url`, `images.brand_folder` | Your ChatGPT image project, and an optional Google Drive brand folder |
 | `brand_kit` | Your brand kit folder (default `brand`) |
 | `voice.rules`, `voice.banned_punctuation` | The voice rules applied to drafts and social posts |
@@ -161,12 +173,22 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 
 ## Troubleshooting
 
-- **Share image text looks like a typewriter font:** your brand fonts aren't installed. Install them (Lora and Inter are free from Google Fonts) or change the fonts in `brand/brand.yaml`.
+- **Share image text looks like a typewriter font:** your brand fonts aren't installed. Install them (most brand fonts, including the starter's Source Serif 4 and Inter, are free from Google Fonts) or change the fonts in `brand/brand.yaml`.
 - **"client-not-enrolled" from the X connector:** see Accounts above; set `x_method: browser` for now.
 - **A new blog post doesn't show on a site that lists your Substack posts:** Substack's archive and RSS feed lag behind its post pages. Wait, rather than rebuilding anything.
 - **Substack's home page shows a subscribe screen:** that's Substack's welcome page for new visitors and can't be turned off. Share `<your publication>/archive` or a post link instead.
 - **`git push` to GitHub suddenly fails after a GitHub CLI update:** run `gh auth setup-git` again.
 - **Something's off in general:** say "set up the publishing kit" to re-check every step.
+
+## Platform terms and your accounts
+
+This plugin works by having Claude use Substack, LinkedIn, X and ChatGPT in a browser where you're signed in, the way you would. Every blog post and social post waits for your yes before it goes out, and Claude never types your passwords. Even so, you're responsible for how your accounts are used. Read each platform's terms before you start: some, LinkedIn and X among them, restrict automated posting. If a platform's terms don't allow it, write the posts with Claude and post them yourself.
+
+The Substack, LinkedIn and X steps depend on how those sites look and work today. When a site changes, a step can break until the plugin is updated. Please open an issue when that happens.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## For maintainers
 

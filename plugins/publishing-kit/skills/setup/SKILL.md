@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up the publishing kit for a new author, or repair an existing setup. Creates their private content repo from the plugin's starter, fills in author.yaml with them, configures Obsidian and Templater, gets them signed in to Substack, LinkedIn and ChatGPT in the built-in browser, connects X, builds their ChatGPT image project, and schedules the hourly check. Use when someone says "set up publishing", "set up the publishing kit", or when another publishing-kit skill finds author.yaml missing or still saying CHANGE ME.
+description: Set up the publishing kit for a new author, or repair an existing setup. Creates their private content repo from the plugin's starter, fills in author.yaml with them, configures Obsidian and Templater, gets them signed in to Substack, LinkedIn and ChatGPT in the built-in browser, connects X, sets up where images come from (a ChatGPT project, ChatGPT Free, or the plugin's own art), and schedules the hourly check. Use when someone says "set up publishing", "set up the publishing kit", or when another publishing-kit skill finds author.yaml missing or still saying CHANGE ME.
 ---
 
 # Set up the publishing kit
@@ -46,11 +46,17 @@ Do this for them; only the final trust click is theirs.
 ## 5. Accounts in Claude
 
 - **X:** in Claude, add the X connector from the connector directory (Settings → Connectors) and sign in, then check it by reading their own profile. If that fails with `client-not-enrolled` or "Client Forbidden" (the connector lacks X API access), that's fine: posting falls back to x.com in the built-in browser, so make sure they're signed in there.
-- **Substack, LinkedIn, X, ChatGPT:** open each in the built-in browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://x.com/home`, `https://chatgpt.com/`. Confirm each loads signed in.
+- **Substack, LinkedIn, X, ChatGPT** (ChatGPT only if they use it): open each in the built-in browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://x.com/home`, `https://chatgpt.com/`. Confirm each loads signed in.
 
-## 6. Their ChatGPT image project
+## 6. Where their images come from
 
-In ChatGPT (built-in browser): create a project named for their publication (or use one they have). If their brand kit is in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, paste `<brand_kit>/chatgpt-instructions.md` and save. Then put the project name and URL in author.yaml.
+Ask whether they use ChatGPT, and on which plan. Then set `images.source` in author.yaml:
+
+- **A paid plan with Projects** → `chatgpt-project`. In ChatGPT (built-in browser): create a project named for their publication (or use one they have). If their brand kit is in Google Drive, add the folder as a source (Sources → Add sources → Google Drive → paste the folder link). In Project settings → Instructions, paste `<brand_kit>/chatgpt-instructions.md` and save. Put the project name and URL in author.yaml.
+- **ChatGPT Free, or no Projects in their plan** → `chatgpt-chat`. Nothing to create: each image starts a new chat with the brand instructions pasted in. Tell them free accounts get only a few images a day, and that when the limit is hit the plugin uses its own on-brand art instead.
+- **No ChatGPT, or they'd rather not** → `generated`. The plugin draws simple abstract art in their brand colors. They can switch later by changing the line.
+
+For either ChatGPT option, make sure they're signed in at `https://chatgpt.com/` in the built-in browser (step 5).
 
 ## 7. Schedule the hourly check
 

@@ -87,7 +87,7 @@ Ask them to pick, mix, or steer, in their own words: "B", "A's palette with C's 
 3. Render the next round (`brand-round-<n+1>`), showing the revised direction, plus at most one new alternative if their feedback suggests they want to explore.
 4. Repeat until they say **accept** (or "this one"). If three rounds pass without convergence, stop and ask which single thing still feels wrong.
 
-Once the palette and type are accepted, check the image style: if ChatGPT is set up, make **one** sample image in their accepted direction (see the `social-image` skill) and compose it into a share card with `compose-share.mjs`. Show it, and loop on the image style the same way until they accept.
+Once the palette and type are accepted, check the image style: if `images.source` uses ChatGPT, make **one** sample image in their accepted direction (see the `social-image` skill) and compose it into a share card with `compose-share.mjs`. Show it, and loop on the image style the same way until they accept. With `generated` images, compose a sample without `--art` instead so they see the plugin's own art in their colors.
 
 Nothing is written to `brand/` until they accept. Keep each round's JSON and HTML in the scratch folder so you can go back ("show me round 1's B again").
 
@@ -104,4 +104,4 @@ Nothing is written to `brand/` until they accept. Keep each round's JSON and HTM
 
 ## Connect it to ChatGPT
 
-In ChatGPT (built-in browser, author signed in), open their image project, paste `chatgpt-instructions.md` into Project settings → Instructions and save. If the kit is also in a Google Drive folder, add that folder as a project source. Record the project name and URL in `author.yaml` under `images`.
+Only with `images.source: chatgpt-project`. (`chatgpt-chat` pastes `chatgpt-instructions.md` into each new chat, and `generated` doesn't use ChatGPT.) In ChatGPT (built-in browser, author signed in), open their image project, paste `chatgpt-instructions.md` into Project settings → Instructions and save. If the kit is also in a Google Drive folder, add that folder as a project source. Record the project name and URL in `author.yaml` under `images`.

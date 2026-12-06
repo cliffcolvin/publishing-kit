@@ -1,16 +1,17 @@
 # Brand tokens. Written by the brand-kit skill; the image composer and other skills read them.
-# Each color has a role: keep the keys, change the values.
+# Each color has a role: keep the keys, change the values. These are neutral placeholders until
+# the brand-kit skill writes yours.
 colors:
-  background: "#FAF7F1"   # page and image background
-  ink: "#111C2F"          # headlines and body text
-  accent: "#008B7C"       # emphasis, rules, kicker
-  interactive: "#00796B"  # links and buttons
-  secondary: "#536375"    # subtitles, captions
-  rule: "#D7DDD9"         # thin dividers
-  surface: "#F0EDE5"      # secondary panels
+  background: "#FAFAF9"   # page and image background
+  ink: "#1F2328"          # headlines and body text
+  accent: "#2F5D8A"       # emphasis, rules, kicker
+  interactive: "#2F5D8A"  # links and buttons
+  secondary: "#57606A"    # subtitles, captions
+  rule: "#D8DEE4"         # thin dividers
+  surface: "#F3F4F6"      # secondary panels
 fonts:
-  heading: "Lora, Georgia"
-  body: "Lora, Georgia"
+  heading: "Source Serif 4, Georgia"
+  body: "Source Serif 4, Georgia"
   ui: "Inter"
 share_card:
   kicker: ""              # defaults to the publication name in capitals

@@ -1,12 +1,12 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "publishing-kit",
-  "description": "Private marketplace for the publishing kit: write in Obsidian, publish to Substack, share to X and LinkedIn with Claude.",
+  "description": "Marketplace for the publishing kit: write in Obsidian, publish to Substack, share to X and LinkedIn with Claude.",
   "owner": { "name": "Cliff Colvin", "url": "https://github.com/cliffcolvin" },
   "plugins": [
     {
       "name": "publishing-kit",
-      "description": "Publish blog posts from your own content repo to Substack, make on-brand images with ChatGPT, and share them on X and LinkedIn, with an hourly check for ready drafts.",
+      "description": "Publish blog posts from your own content repo to Substack, make on-brand images (with ChatGPT or the plugin's own art), and share them on X and LinkedIn, with an hourly check for ready drafts.",
       "source": "./plugins/publishing-kit",
       "category": "productivity"
     }

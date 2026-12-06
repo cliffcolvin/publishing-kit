@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Compose on-brand images for a blog post from its art and author.yaml. Titles are always set here,
 // never by an image model. Usage:
-//   node compose-share.mjs --author author.yaml --art art.png --title "..." [--subtitle "..."]
+//   node compose-share.mjs --author author.yaml [--art art.png] --title "..." [--subtitle "..."]
 //        --out-dir assets --slug my-post [--portrait]
 // Writes <slug>-share.png (1200x627) and <slug>-cover.png (1536x1024, art only), plus
 // <slug>-portrait.png (1080x1350) with --portrait.
+// Without --art (no ChatGPT, or its image limit was reached) it draws simple abstract art in the
+// brand colors instead, varied by the slug, so every blog post still gets an on-brand image.
 import fs from 'node:fs'
 import path from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
@@ -14,8 +16,8 @@ const args = process.argv.slice(2)
 const opt = k => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined }
 const flag = k => args.includes(`--${k}`)
 const authorPath = opt('author'), artPath = opt('art'), title = opt('title'), outDir = opt('out-dir'), slug = opt('slug')
-if (!authorPath || !artPath || !title || !outDir || !slug) {
-  console.error('usage: compose-share.mjs --author author.yaml --art art.png --title "..." [--subtitle "..."] --out-dir assets --slug s [--portrait]')
+if (!authorPath || !title || !outDir || !slug) {
+  console.error('usage: compose-share.mjs --author author.yaml [--art art.png] --title "..." [--subtitle "..."] --out-dir assets --slug s [--portrait]')
   process.exit(2)
 }
 const subtitle = opt('subtitle') || ''
@@ -27,7 +29,7 @@ const kitPath = path.join(path.dirname(authorPath), cfg.brand_kit || 'brand', 'b
 if (fs.existsSync(kitPath)) kit = YAML.parse(fs.readFileSync(kitPath, 'utf8')) || {}
 const kc = kit.colors || {}, kf = kit.fonts || {}, ks = kit.share_card || {}
 const b = {
-  background: kc.background, ink: kc.ink, accent: kc.accent, secondary: kc.secondary, rule: kc.rule,
+  background: kc.background, ink: kc.ink, accent: kc.accent, secondary: kc.secondary, rule: kc.rule, surface: kc.surface,
   heading_font: kf.heading, ui_font: kf.ui,
   ...Object.fromEntries(Object.entries(cfg.brand || {}).filter(([, v]) => v)),
 }
@@ -42,17 +44,50 @@ function fontList(preferred, fallbacks, generic) {
   return [...new Set(names), generic].join(', ')
 }
 const C = {
-  bg: b.background || '#FAF7F1', ink: b.ink || '#111C2F', accent: b.accent || '#008B7C',
-  secondary: b.secondary || '#536375', rule: b.rule || '#D7DDD9',
-  heading: fontList(b.heading_font || 'Lora, Georgia', ['Georgia', 'Noto Serif', 'Liberation Serif', 'Times New Roman'], 'serif'),
+  bg: b.background || '#FAFAF9', ink: b.ink || '#1F2328', accent: b.accent || '#2F5D8A',
+  secondary: b.secondary || '#57606A', rule: b.rule || '#D8DEE4', surface: b.surface || '#F3F4F6',
+  heading: fontList(b.heading_font || 'Source Serif 4, Georgia', ['Georgia', 'Noto Serif', 'Liberation Serif', 'Times New Roman'], 'serif'),
   ui: fontList(b.ui_font || 'Inter', ['Helvetica Neue', 'Helvetica', 'Arial', 'Noto Sans', 'Liberation Sans'], 'sans-serif'),
 }
 const kicker = ks.kicker || (cfg.publication?.name || '').toUpperCase()
 const byline = ks.byline || cfg.author?.share_card_byline || (cfg.author?.name || '').toUpperCase()
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const ext = path.extname(artPath).toLowerCase()
-const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png'
-const art = `data:${mime};base64,${fs.readFileSync(artPath).toString('base64')}`
+
+// Art: the author's image if given, otherwise abstract shapes in the brand colors, seeded by the slug
+// so each blog post gets its own variation and re-running gives the same picture.
+let seed = [...slug].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0, 2166136261)
+const rnd = () => { seed = (Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x9e3779b9) >>> 0; return seed / 4294967296 }
+function generatedArt(w, h) {
+  // Keep everything inside the centred square: the share image crops the art to about that.
+  const sx = (w - h) / 2, S = h
+  const cx = sx + S * (0.42 + rnd() * 0.16), cy = S * (0.42 + rnd() * 0.16), r = S * (0.2 + rnd() * 0.06)
+  const motif = Math.floor(rnd() * 3), parts = []
+  if (motif === 0) { // orbits around one point
+    for (let i = 0; i < 4; i++) parts.push(`<circle cx="${cx}" cy="${cy}" r="${r * (0.45 + i * 0.38)}" fill="none" stroke="${i === 1 ? C.accent : C.ink}" stroke-width="${i === 1 ? 4 : 2}" opacity="${1 - i * 0.18}"/>`)
+    const a = rnd() * Math.PI * 2
+    parts.push(`<circle cx="${cx + Math.cos(a) * r * 0.83}" cy="${cy + Math.sin(a) * r * 0.83}" r="${r * 0.09}" fill="${C.accent}"/>`)
+  } else if (motif === 1) { // a field of dots with one that differs
+    const n = 7, g = S / (n + 1), pick = [2 + Math.floor(rnd() * (n - 2)), 2 + Math.floor(rnd() * (n - 2))]
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+      const hit = i === pick[0] && j === pick[1]
+      parts.push(`<circle cx="${sx + i * g}" cy="${j * g}" r="${hit ? g * 0.24 : g * 0.07}" fill="${hit ? C.accent : C.secondary}"/>`)
+    }
+  } else { // lines converging on one point
+    for (let i = 0; i < 9; i++) {
+      const x = sx + (i / 8) * S, y = i % 2 ? 0 : h
+      parts.push(`<path d="M${x} ${y} L${cx} ${cy}" stroke="${i === 4 ? C.accent : C.secondary}" stroke-width="${i === 4 ? 4 : 1.5}"/>`)
+    }
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${r * 0.18}" fill="${C.bg}" stroke="${C.ink}" stroke-width="3"/>`)
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${C.surface}"/>${parts.join('')}</svg>`
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
+}
+let art
+if (artPath) {
+  const ext = path.extname(artPath).toLowerCase()
+  const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png'
+  art = `data:${mime};base64,${fs.readFileSync(artPath).toString('base64')}`
+} else art = generatedArt(1536, 1024)
 
 // Greedy wrap by an average character width; good enough for serif titles at a fixed size.
 function wrap(text, size, maxWidth, maxLines) {
@@ -117,4 +152,4 @@ if (flag('portrait')) {
   ${textPanel({ x: 72, y: 72, width: 936, titleSizes: [76, 68, 60, 54], maxTitleLines: 4, subSize: 30 })}
 </svg>`, `${slug}-portrait.png`, 1080))
 }
-console.log(JSON.stringify({ written: written.map(f => path.join(outDir, f)) }))
+console.log(JSON.stringify({ art: artPath || 'generated', written: written.map(f => path.join(outDir, f)) }))
