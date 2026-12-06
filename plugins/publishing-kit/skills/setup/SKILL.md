@@ -37,8 +37,8 @@ Have them open the content folder (`content_dir`) in Obsidian as a vault ("Open 
 
 ## 5. Accounts in Claude
 
-- **X:** in Claude, add the X connector from the connector directory (Settings → Connectors) and sign in. Check by reading their own profile with it.
-- **Substack, LinkedIn, ChatGPT:** open each in the built-in browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://chatgpt.com/`. Confirm each loads signed in.
+- **X:** in Claude, add the X connector from the connector directory (Settings → Connectors) and sign in, then check it by reading their own profile. If that fails with `client-not-enrolled` or "Client Forbidden" (the connector lacks X API access), that's fine: posting falls back to x.com in the built-in browser, so make sure they're signed in there.
+- **Substack, LinkedIn, X, ChatGPT:** open each in the built-in browser and have them sign in themselves (never type passwords or codes): `<publication.url>/publish/home`, `https://www.linkedin.com/feed/`, `https://x.com/home`, `https://chatgpt.com/`. Confirm each loads signed in.
 
 ## 6. Their ChatGPT image project
 

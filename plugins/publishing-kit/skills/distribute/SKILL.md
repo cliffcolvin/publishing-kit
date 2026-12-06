@@ -18,7 +18,7 @@ Show the image, both posts and the comment, and wait.
 
 ## 2. Send (after the yes)
 
-- **X:** the X connector in Claude: `media_upload` the image, then `create_posts` with text, link and media. Capture the URL. If no X connector is connected, give the author the text and image path.
+- **X:** try the X connector in Claude first (`media_upload` the image, then `create_posts` with text, link and media). Many X connectors are connected but blocked by X's API access rules: an error like `client-not-enrolled` or "Client Forbidden" means the connector can't post. Then use the built-in browser at x.com (author signed in): open the composer (`https://x.com/compose/post`), add the image, paste the approved text with the link, Post. If they aren't signed in there either, give them the text and image path. Capture the post URL.
 - **LinkedIn:** no connector. In the built-in browser at linkedin.com (author signed in): "Start a post", add the image, paste the approved text, Post. Then open the new post, add the approved first comment, post it. If they aren't signed in, hand them the image path, text and comment.
 
 ## 3. Record
