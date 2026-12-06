@@ -40,7 +40,7 @@ Do this for them; only the final trust click is theirs.
 1. **Install Templater into the vault.** Tell them you're about to download Templater's `main.js`, `manifest.json` and `styles.css` (about 460 KB) from the latest GitHub release of its official repo (found through Obsidian's community-plugin registry), and get their OK. Then run `bash <scripts>/install-templater.sh <content repo>/<content_dir>`. It verifies the plugin id and turns the plugin on in the vault's `.obsidian/community-plugins.json`. Templater's settings are already in the starter (`.obsidian/plugins/templater-obsidian/data.json`). Don't commit the downloaded plugin code (the starter's `.gitignore` excludes it).
 2. **Open the vault in Obsidian** with `xdg-open "obsidian://open?path=<absolute vault path>"` (macOS: `open "obsidian://..."`). If Obsidian doesn't recognise the folder as a vault yet, have them use **Open folder as vault** and pick it.
 3. **Their one click:** Obsidian asks whether to trust the vault's author and enable its plugins. They click **Trust author and enable plugins**.
-4. **Test:** they create a new note (Ctrl/Cmd+N). Templater asks for the title, subtitle and topic and renames the file to the slug. Delete the test note. If no prompts appear, check Settings → Templater: "Trigger Templater on new file creation" and "Enable folder templates" are on, and `articles/drafts` maps to `templates/new-article.md`.
+4. **Test:** they create a new note (Ctrl/Cmd+N). Templater asks for the title, subtitle and topic and renames the file to the slug. Delete the test note. If no prompts appear, check Settings → Templater: "Trigger Templater on new file creation" is set to folder templates, and `articles/drafts` maps to `templates/new-article.md`.
 
 ## 5. Accounts in Claude
 

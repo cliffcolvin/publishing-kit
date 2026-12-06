@@ -103,7 +103,7 @@ Setup does this for you:
 
 To do it by hand instead: in Obsidian, **Open folder as vault** and pick your content folder (the folder `content_dir` points to, `~/writing` by default), then **Settings → Community plugins** → turn on community plugins → **Browse** → **Templater** → **Install** → **Enable**. Or run `bash <plugin>/scripts/install-templater.sh <vault folder>`.
 
-If the prompts don't appear: check that Templater is enabled, and that **Trigger Templater on new file creation** and **Enable folder templates** are on in Templater's settings, with `articles/drafts` mapped to `templates/new-article.md`.
+If the prompts don't appear: check that Templater is enabled, and that Templater's **Trigger Templater on new file creation** setting uses folder templates, with `articles/drafts` mapped to `templates/new-article.md`.
 
 To add the frontmatter to an existing note by hand, use Obsidian's **Insert template** command with `templates/article.md`.
 
