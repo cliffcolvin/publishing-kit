@@ -64,6 +64,8 @@ What it does:
 6. **Creates your ChatGPT image project** with your brand rules as its instructions.
 7. **Schedules the hourly check** in Claude Desktop.
 
+Setup also records where your content repo lives in `~/.config/publishing-kit/config.yaml` (`content_repo: /path/to/repo`), so "publish" works from a Claude session started in any folder.
+
 ## 3. Your brand kit
 
 Every skill reads your brand kit, the `brand/` folder in your content repo:
@@ -74,11 +76,19 @@ Every skill reads your brand kit, the `brand/` folder in your content repo:
 | `brand.yaml` | Colors and fonts the image composer uses, plus the kicker and byline on share images |
 | `chatgpt-instructions.md` | The instructions pasted into your ChatGPT image project |
 | `logos/`, `examples/` | Your logos, and example images used as style references |
+| `preview.html` | The direction you accepted, kept as a record |
 
 You don't write these by hand. Say **"make my brand kit"** (setup does this for you):
 
 - **If you already have a brand kit** (a Google Drive folder, a PDF, a website, a style guide), Claude imports it and only asks about what's missing.
-- **If you don't**, Claude interviews you: who you write for, what you want to be known for, your two to five topics, your voice (from two or three pieces of your own writing), and the publications and looks you like or dislike. It then proposes two or three complete directions (palette, font pairing, image style) for you to pick from or mix, checks text contrast, and writes the kit.
+- **If you don't**, Claude interviews you, then recommends a look and refines it with you:
+  1. **Understand you:** what you want to be known for, who reads you and where they'll see your work, your topics, your voice (from two or three pieces of your own writing), three words you want readers to feel and three you never want, publications whose look you like or dislike, and colors you already own or must avoid. Claude plays it back so you can correct it.
+  2. **Recommend:** three deliberately different directions, each with the reasoning behind it, what its colors signal, seven colors with their roles, a font pairing and an image style, plus which one Claude would pick for you.
+  3. **Show:** a preview page with every direction side by side, using your own headline and paragraph: swatches, fonts, a contrast check (accessibility), a sample article, a dark site header and a share card.
+  4. **Loop:** you react in plain words ("B", "A's colors with C's fonts", "warmer", "less teal", "too corporate"). Claude explains what it changed, fixes anything that fails contrast, and shows the next round, until you say **accept**.
+  5. **Image style:** once the look is accepted, Claude makes one sample image in that style and loops on it the same way.
+
+  Nothing is written until you accept. The accepted preview is kept as `brand/preview.html`.
 
 To change your brand later, say "update my brand kit".
 
@@ -159,7 +169,7 @@ Setup creates a scheduled task in Claude Desktop that runs every hour. It looks 
 plugins/publishing-kit/
   .claude-plugin/plugin.json        plugin manifest and version
   skills/                           setup, brand-kit, check-ready, publish, social-image, distribute
-  scripts/                          render-html.mjs, compose-share.mjs (npm install once)
+  scripts/                          render-html.mjs, compose-share.mjs, brand-preview.mjs (npm install once)
   starter/                          copied into each new content repo (vault, templates, author.yaml, brand/)
 ```
 

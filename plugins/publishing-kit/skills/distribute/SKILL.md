@@ -5,6 +5,8 @@ description: Write and send the X and LinkedIn posts that share a published essa
 
 # Share an essay on X and LinkedIn
 
+**Find the content repo:** use the current folder if it (or a parent) has `author.yaml`; otherwise read `content_repo` from `~/.config/publishing-kit/config.yaml`; otherwise ask the author and offer to save the answer there.
+
 Input: an essay in `<content_dir>/articles/published/` with a `substack_url`, and its `<slug>-share.png` (make it with `social-image` if missing). **Each post goes out only after the author's explicit yes in chat for that post.**
 
 ## 1. Draft

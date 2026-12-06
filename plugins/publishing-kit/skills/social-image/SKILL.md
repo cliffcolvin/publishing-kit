@@ -9,6 +9,8 @@ One strong image goes with every essay: in the LinkedIn post, on X, and as the S
 
 ## Where it happens
 
+- **Find the content repo:** use the current folder if it (or a parent) has `author.yaml`; otherwise read `content_repo` from `~/.config/publishing-kit/config.yaml`; otherwise ask the author and offer to save the answer there.
+
 - **Brand rules come from the brand kit**: `<brand_kit>/BRAND.md` (Imagery and Palette sections) and `<brand_kit>/brand.yaml`. Read both first. If BRAND.md still says "Not written yet", run the `brand-kit` skill before making any image. Use images in `<brand_kit>/examples/` as style references when prompting.
 
 - ChatGPT in the built-in browser, in the project named `images.chatgpt_project` (or at `images.chatgpt_project_url`) from author.yaml. The author is signed in there; a sign-in page means stop and ask them.

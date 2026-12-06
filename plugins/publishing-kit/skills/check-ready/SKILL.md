@@ -9,7 +9,7 @@ This runs unattended on a schedule. **It prepares; it never publishes or posts.*
 
 ## Procedure
 
-1. Read `author.yaml` in the content repo (the scheduled task's working folder). `git pull --ff-only`; if that fails (local changes, conflicts), notify the author and stop.
+1. **Find the content repo:** use the current folder if it (or a parent) has `author.yaml`; otherwise read `content_repo` from `~/.config/publishing-kit/config.yaml`; otherwise ask the author and offer to save the answer there. Read its `author.yaml`. `git pull --ff-only`; if that fails (local changes, conflicts), notify the author and stop.
 2. List `<content_dir>/articles/drafts/*.md` with `status: ready` in frontmatter. Skip any with a `prepared:` date newer than the file's last change (already prepared, waiting on the author). If none, stop quietly: no notification.
 3. For each ready essay:
    - Run the `publish` skill's pre-flight (step 1) and render (step 3). If pre-flight finds a problem that needs the author's judgment, note it and continue to the next essay.

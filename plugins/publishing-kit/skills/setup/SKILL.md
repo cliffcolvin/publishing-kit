@@ -23,6 +23,8 @@ Ask where they want it (default `~/writing`) and what to call the GitHub repo (d
 
 If they already have a repo (like an existing blog or site), add `author.yaml` at its root and set `content_dir` to the folder that holds `articles/`, `assets/` and `templates/` instead of creating a new one.
 
+Either way, record where it is so every skill can find it from any folder: write `~/.config/publishing-kit/config.yaml` with `content_repo: <absolute path to the folder holding author.yaml>`.
+
 ## 3. Fill in author.yaml together
 
 Ask for each value and write it in: byline name and uppercase share-card byline; Substack publication name and URL (custom domain if they have one); their topics (2 to 5 pillar names, each a short phrase, plus a one-line summary each); X handle; LinkedIn profile URL; whether new essays should email subscribers. Leave no CHANGE ME behind.
@@ -46,7 +48,7 @@ In ChatGPT (built-in browser): create a project named for their publication (or 
 
 ## 7. Schedule the hourly check
 
-Create a local scheduled task in Claude Desktop that runs every hour in their content repo with the prompt: "Use the publishing-kit check-ready skill for the content repo in this folder." Use the scheduled-tasks tool if it's available in the session; otherwise walk them through Claude Desktop's schedule settings. Explain that it runs only while Claude Desktop is open and the computer is awake, and that it prepares and asks; it never publishes on its own.
+Create a local scheduled task in Claude Desktop that runs every hour in their content repo with the prompt: "Use the publishing-kit check-ready skill for my content repo at <absolute path>." (also set the task's working folder to that path when the app allows it) Use the scheduled-tasks tool if it's available in the session; otherwise walk them through Claude Desktop's schedule settings. Explain that it runs only while Claude Desktop is open and the computer is awake, and that it prepares and asks; it never publishes on its own.
 
 ## 8. Optional extras
 
