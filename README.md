@@ -207,7 +207,7 @@ MIT. See [LICENSE](LICENSE).
 .claude-plugin/marketplace.json     the marketplace (this repo)
 plugins/publishing-kit/
   .claude-plugin/plugin.json        plugin manifest and version
-  skills/                           setup, brand-kit, check-ready, publish, social-image, distribute, x-post, x-thread, linkedin-post
+  skills/                           setup, brand-kit, check-ready, publish, social-image, distribute, x-post, x-thread, linkedin-post, write-plain-english, write-asd-ste100
   scripts/                          render-html.mjs, compose-share.mjs, brand-preview.mjs (npm install once)
   starter/                          copied into each new content repo (vault, templates, author.yaml, brand/)
 ```

@@ -14,7 +14,7 @@ description: Write and send a thread on X (3 to 8 connected posts), optionally w
 - **Each later post carries one step, example or point**, in order, and reads on its own when quoted.
 - **The last post** lands the takeaway and carries the link, if any (links in post 1 get shown to fewer people).
 - At most one hashtag in the whole thread. Never invent numbers, tools, quotes or stories.
-- Follow `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`; check with `write-plain-english` if installed.
+- Follow `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`; check with the `write-plain-english` skill. If the caller asks for technical or Simplified Technical English (ASD-STE100) wording, apply `write-asd-ste100` to the text instead.
 - If the material only has one point, say so and offer `x-post` instead.
 
 If `distribution.confirm_before_publishing` is `true`, show the numbered posts and the image and wait.

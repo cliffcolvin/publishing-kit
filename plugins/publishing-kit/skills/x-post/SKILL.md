@@ -16,7 +16,7 @@ description: Write and send one post on X (at most 280 characters), optionally w
 - One post, **at most 280 characters** including the link (any URL counts as 23).
 - Lead with the sharpest idea or number. One point only. At most one hashtag.
 - Write from the source, never by pasting its opening lines. Never invent numbers, tools, quotes or stories.
-- Follow `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`; check with `write-plain-english` if installed.
+- Follow `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`; check with the `write-plain-english` skill. If the caller asks for technical or Simplified Technical English (ASD-STE100) wording, apply `write-asd-ste100` to the text instead.
 - If it won't fit in 280 characters without losing the point, say so and offer `x-thread` instead.
 
 ## 2. Send

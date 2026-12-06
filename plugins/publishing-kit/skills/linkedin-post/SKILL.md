@@ -17,7 +17,7 @@ description: Write and send a LinkedIn post, optionally with an image and a link
 - Three hashtags at most, at the end.
 - **Link:** if there is one and `distribution.linkedin_link_in_first_comment` is true (the default), it goes in the **first comment**, because LinkedIn shows posts with outside links to fewer people. The post then ends with a line pointing to it (for a blog post: "Link to the full blog post in the first comment."). The comment is the link plus one short line. If the setting is false, put the link at the end of the post.
 - Write from the source, never by pasting its opening paragraph. Never invent numbers, tools, quotes or stories.
-- Follow `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`; check with `write-plain-english` if installed.
+- Follow `voice.rules`, `voice.banned_punctuation` and the Voice and Platforms sections of `<brand_kit>/BRAND.md`; check with the `write-plain-english` skill. If the caller asks for technical or Simplified Technical English (ASD-STE100) wording, apply `write-asd-ste100` to the text instead.
 
 ## 2. Send
 

@@ -20,7 +20,7 @@ In `<content_dir>/articles/drafts/`, take the file the author named, or every fi
 **Lock the version first.** The frontmatter is the switch: run `node <scripts>/draft-lock.mjs check <file>`; a file the author named that isn't `status: ready` gets asked about, never silently changed. Make any pre-flight fixes the author agrees to, then run `draft-lock.mjs lock <file> <content_dir>/.publish/<slug>/lock.json`. Everything below works from that locked version; never write to the draft after locking until step 5. If check-ready already prepared this blog post and its lock still verifies, use it.
 
 - Frontmatter: `title`, `subtitle`, `slug` (kebab-case), and `pillar` exactly one of the `pillars[].name` values.
-- Voice: apply `voice.rules`; remove anything in `voice.banned_punctuation` (replace by function: comma, colon, parenthesis or a new sentence). Use the `write-plain-english` skill if it is installed.
+- Voice: apply `voice.rules`; remove anything in `voice.banned_punctuation` (replace by function: comma, colon, parenthesis or a new sentence). Use the plugin's `write-plain-english` skill.
 - Claims: never invent numbers; label illustrative values as illustrative; replace colleagues' names with roles unless the author says otherwise.
 - Links are absolute. Images in the body are PNGs or JPEGs in `<content_dir>/assets/` with alt text. Obsidian's `![[file.png]]` embeds are fine; the renderer converts them.
 
