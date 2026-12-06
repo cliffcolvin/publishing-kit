@@ -94,13 +94,14 @@ To change your brand later, say "update my brand kit".
 
 ## 4. Obsidian and Templater
 
-Your content repo is an Obsidian vault. Setup walks you through this, and here it is for reference:
+Setup does this for you:
 
-1. Open Obsidian, choose **Open folder as vault**, and pick your content folder (the folder `content_dir` points to in `author.yaml`; `~/writing` by default). Open that folder itself, not a parent folder.
-2. Open **Settings → Community plugins** and turn off **Restricted mode**.
-3. Choose **Browse**, search for **Templater**, then **Install** and **Enable**.
-4. Templater's settings are already in your repo (`.obsidian/plugins/templater-obsidian/data.json`): new files in `articles/drafts` automatically get `templates/new-article.md`.
-5. Test it: create a new note. Obsidian puts it in `articles/drafts`. Templater asks for the **title**, a one-line **subtitle**, and the **topic**, renames the file to the title's slug (for example `my-first-essay.md`), and writes the frontmatter. Delete the test note afterward.
+1. It downloads the **Templater** plugin (from its official GitHub release, found through Obsidian's plugin registry) into your vault and turns it on. Its settings are already in your repo: new files in `articles/drafts` automatically get `templates/new-article.md`.
+2. It opens your vault in Obsidian.
+3. **Your one click:** Obsidian asks whether to trust the vault's plugins. Click **Trust author and enable plugins**.
+4. Test it: create a new note (Ctrl/Cmd+N). Templater asks for the **title**, a one-line **subtitle** and the **topic**, renames the file to the title's slug (for example `my-first-essay.md`), and writes the frontmatter. Delete the test note afterward.
+
+To do it by hand instead: in Obsidian, **Open folder as vault** and pick your content folder (the folder `content_dir` points to, `~/writing` by default), then **Settings → Community plugins** → turn on community plugins → **Browse** → **Templater** → **Install** → **Enable**. Or run `bash <plugin>/scripts/install-templater.sh <vault folder>`.
 
 If the prompts don't appear: check that Templater is enabled, and that **Trigger Templater on new file creation** and **Enable folder templates** are on in Templater's settings, with `articles/drafts` mapped to `templates/new-article.md`.
 
