@@ -22,9 +22,8 @@ published:
 substack_url:
 hero_image:
 share_card:
+share_to:
 distribution:
-  x:
-  linkedin:
 ---
 
 <% tp.file.cursor() %>

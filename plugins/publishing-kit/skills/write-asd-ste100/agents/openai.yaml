@@ -1,0 +1,6 @@
+interface:
+  display_name: "ASD-STE100 Writing"
+  short_description: "Apply STE writing rules only when explicitly requested"
+  default_prompt: "Use $write-asd-ste100 to shorten and review this document while preserving its facts, conditions, and uncertainty."
+policy:
+  allow_implicit_invocation: false

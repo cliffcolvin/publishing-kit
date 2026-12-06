@@ -68,7 +68,6 @@ Create a local scheduled task in Claude Desktop that runs every hour in their co
 
 ## 8. Optional extras
 
-- The `write-plain-english` skill, if they have access to it, improves the pre-flight and social drafts.
 - Turn on auto-update for the publishing-kit marketplace in `/plugin` → Marketplaces, so skill fixes arrive on their own.
 
 ## 9. Finish

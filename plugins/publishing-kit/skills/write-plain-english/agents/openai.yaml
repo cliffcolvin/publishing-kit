@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Plain English"
+  short_description: "Clear, faithful writing in the author's voice"
+  default_prompt: "Use $write-plain-english to rewrite this so a busy reader understands it on the first read. Keep every fact and qualification, and use my samples for voice."
