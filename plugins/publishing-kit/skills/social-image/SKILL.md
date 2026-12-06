@@ -22,12 +22,13 @@ One strong image goes with every blog post: in the LinkedIn post, on X, and as t
 
 ## Procedure
 
+0. **The author's own image wins.** If the blog post's frontmatter `hero_image:` points to an image file that exists (a path relative to `content_dir`, usually `assets/...`), use it as the art: skip ChatGPT and steps 1 to 4, and compose with `--art <that file>`. Never overwrite or replace the author's file. If the path doesn't exist, tell the author instead of making a different image.
 1. **Find the idea first.** From the blog post, write one sentence for the tension or question it turns on, and one concrete visual metaphor for it, ideally one the blog post already uses. Avoid robots, glowing brains, circuit faces, neon, generic AI swirls, handshakes, lightbulbs, stock-photo people and real logos.
 2. **Prompt.** "Editorial illustration for the blog post "<title>". The idea: <tension>. Show it as <metaphor>, one clear focal point, generous <brand.background> negative space on the left third for a title added later. Palette only: <colors from brand.yaml>. <one line from BRAND.md's Imagery section>. Flat shapes, thin precise lines, no gradients, no text, no numbers, no logos. 1536 x 1024." With `chatgpt-project`, ask for 2 to 3 variations and refine the best with specific edits; with `chatgpt-chat`, ask for one.
 3. **Check it** and redo if it has off-palette colors or glows, any generated text or fake chart, more than one focal idea, an avoided cliché, a real person or logo, or no link to the blog post's tension, or if it doesn't read at 400 px wide. **Charts with real numbers are never AI-generated**; draw them in code from the blog post's actual figures.
 4. **Download.** Ask the author first (it's a file download from chatgpt.com). Save into a new empty scratch folder, check with `file`, copy to `<content_dir>/assets/<slug>-art.png` (convert WebP to PNG).
 5. **Compose** with `node <scripts>/compose-share.mjs --author author.yaml [--art <content_dir>/assets/<slug>-art.png] --title "<title>" --subtitle "<subtitle>" --out-dir <content_dir>/assets --slug <slug> [--portrait]`. It writes `<slug>-share.png` (1200 x 627: LinkedIn, X, social preview), `<slug>-cover.png` (1536 x 1024, art only: Substack cover) and, with `--portrait`, `<slug>-portrait.png` (1080 x 1350). Leave out `--art` for `generated` art or the fallback. Titles are always set here, never by the image model. `<scripts>` is `<this skill's base directory>/../../scripts`.
-6. **Show the author** the share image and the cover before anything is posted or uploaded. Set `share_card:` and `hero_image:` in the blog post's frontmatter and commit the assets.
+6. **Show the author** the share image and the cover before anything is posted or uploaded. Set `share_card:` (and `hero_image:` if it was empty) in the blog post's frontmatter and commit the assets.
 
 ## Gotchas
 

@@ -124,6 +124,8 @@ Every blog post gets one image: in the LinkedIn post, on X, and as the Substack 
 | `chatgpt-chat` | ChatGPT Free (or any plan) | Claude starts a new ChatGPT chat, pastes your brand rules in, and asks for one image. Free accounts get only a few images a day. |
 | `generated` | Nothing | The plugin draws simple abstract art in your brand colors, different for each blog post. |
 
+**Your own image:** put its path in the blog post's frontmatter, `hero_image: assets/my-image.png` (1536 x 1024 is best). Claude uses it as the art, adds your title, and skips ChatGPT for that blog post.
+
 If ChatGPT hits its image limit or isn't signed in, Claude uses the plugin's own art for that blog post and tells you, rather than waiting. You can always ask for a ChatGPT image later.
 
 ## 6. Writing and publishing

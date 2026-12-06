@@ -7,7 +7,7 @@ slug: ""
 created: {{date:YYYY-MM-DD}}
 published:               # YYYY-MM-DD, set by publish-article
 substack_url:            # set by the publish skill
-hero_image:              # assets/<file>.png, 1536x1024 preferred
+hero_image:              # optional: your own image, assets/<file>.png, 1536x1024 preferred; used instead of ChatGPT
 share_card:              # assets/<file>.png, 1200x630
 distribution:
   x:                     # post URL once sent
